@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enki: o agente propõe, a pessoa valida</title>
+<meta name="description" content="Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.">
+<meta property="og:title" content="Enki: o agente propõe, a pessoa valida">
+<meta property="og:description" content="Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viniciussjv.github.io/enki/pt-BR/">
+<link rel="canonical" href="https://viniciussjv.github.io/enki/pt-BR/">
+<link rel="alternate" hreflang="en" href="https://viniciussjv.github.io/enki/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2316286b'/%3E%3Cpath d='M9 8h14l-7 8zM15 15h2v11h-2z' fill='%23f0b93a'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Noto Sans Cuneiform";src:url(../fonts/cuneiform.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--lapis:#16286b;--deep:#0e1a4a;--clay:#d8a273;--dark:#3b1c0b;--bone:#f6efe4;--soft:#c3cbea;--gold:#f0b93a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--lapis);color:var(--bone);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.1vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;line-height:1.3;margin:0}p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:8px;padding:8px 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+nav{padding:18px max(5vw,18px)}nav .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+.logo{font:400 24px "Young Serif",Georgia,serif;margin-right:auto}
+.cune{font-family:"Noto Sans Cuneiform",sans-serif}
+.hero{padding-top:clamp(20px,3vw,44px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
+.lead{font-size:19px;color:var(--soft);margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:8px;background:var(--gold);color:#241500;text-decoration:none;font-weight:600}
+.btn.alt{background:none;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--soft)}
+.tablet{position:relative;color:var(--dark);background:linear-gradient(155deg,#e9bd92,#d8a273 45%,#bd8152);border-radius:46px 38px 52px 40px/40px 50px 38px 54px;padding:clamp(26px,3.4vw,42px);box-shadow:inset 3px 4px 0 #f4d3b1,inset -8px -12px 0 #a66b3f,0 26px 0 -8px var(--deep)}
+.tablet .cune{font-size:clamp(34px,4.6vw,54px);line-height:1.2;color:#6b3a1b;text-shadow:1px 1.5px 0 #f0cba6}
+.tablet dl{margin:14px 0 0}.tablet dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:9px 0;border-bottom:1.5px solid #a9703f}
+.tablet dt{font-weight:600}.tablet dd{margin:0;text-align:right}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:112px;margin-top:16px;padding-right:128px}
+.act button{background:var(--dark);color:#ffe9d3}
+.act p{font-weight:600;flex:1 1 100%}
+.seal{position:absolute;right:clamp(22px,3vw,40px);bottom:clamp(26px,3vw,38px);width:112px;height:112px;border-radius:50%;background:var(--lapis);color:var(--bone);display:grid;place-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 4px var(--lapis),inset 0 0 0 6px var(--gold);transform:rotate(-9deg);opacity:0}
+.seal .cune{font-size:21px;color:var(--gold);text-shadow:none}
+.on .seal{opacity:1;animation:hit .28s ease-out}
+@keyframes hit{from{transform:rotate(-2deg) scale(1.7);opacity:0}}
+.note{font-size:14px;color:var(--soft);margin-top:34px}
+.clay{background:var(--clay);color:var(--dark)}.deep{background:var(--deep)}
+.steps{list-style:none;margin:36px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,20fr) minmax(0,13fr);gap:8px 36px;padding:24px 0;border-top:1.5px solid #9c643a}
+.steps code{font-size:16px;font-weight:600}.you{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:36px}
+.two p{margin:8px 0 16px;color:var(--soft)}
+pre{margin:0;padding:18px 20px;background:#081033;border-radius:10px;overflow-x:auto;line-height:1.75}
+pre b{color:#ff9d8a;font-weight:500}pre i{color:#8fdcff;font-style:normal}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;background:#081033;border-radius:10px;padding-right:12px}
+.cmd button{background:var(--bone);color:var(--deep)}
+.inst h3{margin-top:28px}
+.name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.name .cune{font-size:clamp(64px,11vw,150px);line-height:1.1;color:#6b3a1b}
+.name p{margin-top:16px}
+footer{background:var(--deep);padding:28px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+@media(max-width:560px){.cmd{grid-template-columns:minmax(0,1fr);padding:0 0 14px;gap:0}.cmd button{margin:0 20px;justify-self:start}pre{font-size:13px}}
+@media(max-width:860px){.hero .in,.two,.name{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="./">Enki</a><a href="#how">Como funciona</a><a href="#install">Instalar</a><a href="https://github.com/ViniciusSJV/enki">GitHub</a><a href="../" lang="en">English</a></div></nav>
+<main>
+<section class="band hero"><div class="in">
+<div><h1>O agente propõe.<br>A pessoa valida.</h1><p class="lead">Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.</p><div class="cta"><a class="btn" href="#install">Instalar o Enki</a><a class="btn alt" href="https://github.com/ViniciusSJV/enki/blob/main/README.pt-BR.md">Ler o guia</a></div></div>
+<div><div class="tablet" id="tablet">
+<div class="cune" aria-hidden="true">𒀭𒂗𒆠</div>
+<h3>Passo 01, parada P1</h3>
+<dl><div><dt>Previsão</dt><dd>escrita antes de rodar</dd></div><div><dt>Fora da previsão</dt><dd>nada</dd></div><div><dt>Testes com a regra desligada</dt><dd>falham, como devem</dd></div><div><dt>Revisor separado</dt><dd>nada que impeça</dd></div></dl>
+<div class="act"><p id="say" aria-live="polite">Parado. Sem commit ainda.</p><button id="stamp" type="button">Escrever "validado"</button></div>
+<div class="seal" aria-hidden="true"><span class="cune">𒀭𒂗𒆠</span>validado</div>
+</div><p class="note">Relatório de exemplo. Aperte o botão para ver o que a sua palavra libera.</p></div>
+</div></section>
+<section class="band clay" id="how"><div class="in"><h2>Quatro comandos levam um passo da ideia ao CI verde</h2><ol class="steps"><li><code>/enki start</code><p>Pergunta o objetivo, mapeia o código e escreve o plano, as decisões e a página de estado.</p><p class="you">Você valida o mapa</p></li><li><code>/enki document 01</code><p>Mede o problema, traz as decisões uma por vez e escreve a spec. Nada de código ainda.</p><p class="you">Você decide e valida a spec</p></li><li><code>/enki implement 01 P1</code><p>Escreve a previsão, muda o código, passa no portão, chama o revisor e relata.</p><p class="you">Você escreve "validado"</p></li><li><code>/enki close 01</code><p>Mostra cada diferença da linha de base e depois confere o CI job a job. Cancelado não é verde.</p><p class="you">Você libera a linha de base nova</p></li></ol></div></section>
+<section class="band deep"><div class="in"><h2>O que para antes de chegar em você</h2><div class="two">
+<div><h3>A trava recusa o atalho</h3><p>Um hook do Claude Code nega push forçado, verificação pulada e coautoria. Commit e push sempre perguntam.</p><pre tabindex="0">$ git push --force
+<b>Push forcado nao e permitido: ele reescreve o historico.</b>
+$ git commit --no-verify
+<b>Pular as verificacoes (--no-verify) nao e permitido.</b></pre></div>
+<div><h3>O portão cobra a previsão</h3><p>Se mudou algo que ninguém previu, a parada reprova e a linha de base não é gravada.</p><pre tabindex="0">MUDOU  PL-002: nao_sei -&gt; certa <i>(previsto)</i>
+MUDOU  PL-007: certa -&gt; nao_sei
+<b>REPROVA  PL-007: certa -&gt; nao_sei, fora da previsão;
+perdeu uma certa</b>
+REPROVADO</pre></div>
+</div><p class="note">A skill e as mensagens são em português; os nomes de arquivos e comandos, em inglês.</p></div></section>
+<section class="band inst" id="install"><div class="in"><h2>Instale em um minuto</h2><p class="lead" style="margin-bottom:0">Precisa do Claude Code e do Node 18 ou mais novo. Depois, abra uma sessão nova.</p>
+<h3>Bash</h3><div class="cmd"><pre tabindex="0">git clone https://github.com/ViniciusSJV/enki.git
+mkdir -p ~/.claude/skills
+cp -r enki/skills/enki ~/.claude/skills/</pre><button type="button">Copiar</button></div>
+<h3>PowerShell</h3><div class="cmd"><pre tabindex="0">git clone https://github.com/ViniciusSJV/enki.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force enki\skills\enki "$HOME\.claude\skills\"</pre><button type="button">Copiar</button></div>
+<h3>Depois, no seu projeto</h3><div class="cmd"><pre tabindex="0">/enki start</pre><button type="button">Copiar</button></div>
+<p class="note">As travas evitam esquecimento, não má-fé: um comando escondido num script passa. Para correção pequena e isolada, dispense o Enki.</p></div></section>
+<section class="band clay"><div class="in name"><div class="cune" aria-hidden="true">𒀭𒂗𒆠</div><div><h2>Por que Enki</h2><p>Em <em>Snow Crash</em>, de Neal Stephenson, os <em>me</em> são as regras que programavam a sociedade suméria. Enki sabia escrever novos, e fez as pessoas pensarem por conta própria.</p><p>É a mesma ideia: as regras conduzem o trabalho, a pessoa decide. O método nasceu no <a href="https://github.com/ViniciusSJV/librarian">Librarian</a>.</p></div></div></section>
+</main>
+<footer><div class="in"><span>Apache 2.0</span><a href="https://github.com/ViniciusSJV/enki">GitHub</a><a href="https://github.com/ViniciusSJV/librarian">Librarian</a><a href="https://github.com/ViniciusSJV">ViniciusSJV</a></div></footer>
+<script>{
+const tab=document.getElementById('tablet'),say=document.getElementById('say'),st=document.getElementById('stamp');
+const T={"wait": "Parado. Sem commit ainda.", "press": "Escrever \"validado\"", "done": "Commit liberado. O push ainda espera você.", "again": "Recomeçar", "copy": "Copiar", "copied": "Copiado", "sel": "Selecionado"};
+st.onclick=()=>{const on=tab.classList.toggle('on');say.textContent=on?T.done:T.wait;st.textContent=on?T.again:T.press};
+for(const b of document.querySelectorAll('.cmd button'))b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
+try{await navigator.clipboard.writeText(p.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+b.textContent=ok?T.copied:T.sel;setTimeout(()=>b.textContent=T.copy,1800)};
+}</script>
+</body>
+</html>
