@@ -39,7 +39,7 @@ Mudou algo fora da previsão, ou apareceu erro grave: **pare ali** e relate. Nã
 
 ## 5. Chamar o revisor
 
-No tamanho completo, passe ao subagente `stop-reviewer` só os caminhos: a spec, o relatório, a previsão e o diff. Não passe a sua conclusão. Leve ao relatório o que ele achou, inclusive onde discorda de você.
+No tamanho completo, passe ao subagente `stop-reviewer` (`enki:stop-reviewer`, se veio por plugin) só os caminhos: a spec, o relatório, a previsão e o diff. Não passe a sua conclusão. Leve ao relatório o que ele achou, inclusive onde discorda de você.
 
 Se o subagente não existir na sessão, diga isso no relatório. Não escreva que houve revisão separada.
 

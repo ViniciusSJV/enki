@@ -1,0 +1,11 @@
+{
+  "name": "enki",
+  "version": "0.2.0",
+  "description": "Runs a project through specs, steps and stops: the agent forecasts, changes and stops; a person validates; a gate and a green CI close the step. The skill is written in Portuguese.",
+  "author": { "name": "João Vinicius", "url": "https://github.com/ViniciusSJV" },
+  "homepage": "https://viniciussjv.github.io/enki/",
+  "repository": "https://github.com/ViniciusSJV/enki",
+  "license": "Apache-2.0",
+  "keywords": ["specs", "human-in-the-loop", "workflow", "regression-gate", "ci"],
+  "agents": ["./skills/enki/agents/stop-reviewer.md"]
+}

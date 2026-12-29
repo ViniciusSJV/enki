@@ -41,7 +41,7 @@ Combine com a pessoa:
 
 Texto pode ser esquecido no meio de uma sessão longa. As travas não. Proponha a instalação e espere o sim:
 
-1. Copie `scripts/` para `tools/enki/` do projeto e `agents/stop-reviewer.md` para `.claude/agents/`.
+1. Copie `scripts/` para `tools/enki/` do projeto e, se o Enki não veio por plugin, `agents/stop-reviewer.md` para `.claude/agents/`.
 2. Junte isto ao `.claude/settings.json`, sem apagar o que já existe:
 
 ```json

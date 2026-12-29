@@ -52,7 +52,17 @@ It suits changes where a mistake is expensive or slow to show. It does not repla
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs) and Node 18 or newer.
+You need [Claude Code](https://code.claude.com/docs) and Node 18 or newer. Inside a session:
+
+```
+/plugin install enki --marketplace ViniciusSJV/enki
+```
+
+On Claude Code before 2.1.275 it takes two commands: `/plugin marketplace add ViniciusSJV/enki` and `/plugin install enki@enki`.
+
+Installed this way, the command carries the plugin name in front: `/enki:enki start`. The examples below use the short form, `/enki start`, from the manual install. Use only one of the two.
+
+**By hand:**
 
 ```bash
 git clone https://github.com/ViniciusSJV/enki.git

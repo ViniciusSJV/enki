@@ -1,0 +1,12 @@
+{
+  "name": "enki",
+  "description": "Enki: specs, stops, human validation and green CI for Claude Code.",
+  "owner": { "name": "João Vinicius", "url": "https://github.com/ViniciusSJV" },
+  "plugins": [
+    {
+      "name": "enki",
+      "source": "./",
+      "description": "The agent proposes, a person validates: specs, stops, a regression gate and green CI."
+    }
+  ]
+}
