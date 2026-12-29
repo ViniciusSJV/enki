@@ -18,7 +18,7 @@ function calls(cmd) {
   for (const part of bare(cmd).split(/&&|\|\||[;|&\n()`{}]/)) {
     const t = part.trim().split(/\s+/);
     while (/^\w+=/.test(t[0] || '') || ['command', 'time', 'nohup', 'then', 'do', 'else', 'if', '!', '$'].includes(t[0])) t.shift();
-    if (!/(^|[\\/])git(\.exe)?$/.test(t[0] || '')) continue;
+    if (!/(^|[\\/])git(\.exe)?$/i.test(t[0] || '')) continue;
     let i = 1;
     while ((t[i] || '').startsWith('-')) i += VALUE.has(t[i]) ? 2 : 1;
     if (t[i]) out.push({ sub: t[i], rest: t.slice(i + 1), direct: t[0] === 'git' && i === 1 });

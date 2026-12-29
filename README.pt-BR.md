@@ -1,3 +1,5 @@
+<img src="docs/img/logo.svg" alt="Enki" width="360">
+
 # Enki
 
 [English](README.md) · **Português** · [Site](https://viniciussjv.github.io/enki/pt-BR/)
@@ -7,6 +9,12 @@
 Enki é uma skill para o Claude Code que conduz um projeto por specs, passos e paradas, com validação humana, um portão contra regressão e CI verde para fechar.
 
 ![O fluxo do Enki](docs/img/flow.pt-BR.png)
+
+## O que é
+
+Enki é um método de trabalho empacotado como skill. Ele transforma "peça ao agente e torça" em um processo com começo, meio e fim: medir, decidir, escrever a spec, prever, mudar, conferir e fechar. O agente faz o trabalho pesado; as decisões, a verdade usada para medir e o "pode ir" são de uma pessoa. Tudo fica no repositório, então qualquer sessão nova retoma de onde a outra parou.
+
+Serve para mudanças em que um erro custa caro ou demora a aparecer. Não é um agente autônomo, nem um substituto para testes ou revisão.
 
 ## Por que existe
 
@@ -78,6 +86,7 @@ Ele mostra a linha de base candidata e espera o "pode gravar". O passo só fecha
 | `/enki implement NN PN` | fazer uma parada |
 | `/enki review` | avaliar o relatório de uma parada, noutra sessão |
 | `/enki close NN` | fechar o passo |
+| `/enki truth` | construir, em lotes, a verdade que o portão usa |
 | `/enki status` | saber onde paramos |
 
 ## O que ele cria no seu projeto
@@ -88,6 +97,8 @@ docs/plan/status.md           onde estamos e o próximo trabalho
 docs/plan/plan.md             os passos e a ordem
 docs/plan/decisions.md        índice das decisões
 docs/plan/spec-NN-name.md     o contrato de cada passo
+docs/plan/inbox.md            decisões ainda não transcritas
+docs/plan/handoff.md          onde a conversa parou
 docs/reports/step-NN/         a evidência de cada parada
 tools/enki/                   os scripts, se você aceitar as travas
 ```

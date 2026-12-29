@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enki: o agente propõe, a pessoa valida</title>
+<meta name="theme-color" content="#050506">
 <meta name="description" content="Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.">
 <meta property="og:title" content="Enki: o agente propõe, a pessoa valida">
 <meta property="og:description" content="Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.">
@@ -11,81 +12,81 @@
 <meta property="og:url" content="https://viniciussjv.github.io/enki/pt-BR/">
 <link rel="canonical" href="https://viniciussjv.github.io/enki/pt-BR/">
 <link rel="alternate" hreflang="en" href="https://viniciussjv.github.io/enki/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2316286b'/%3E%3Cpath d='M9 8h14l-7 8zM15 15h2v11h-2z' fill='%23f0b93a'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="../img/icon.svg">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<meta property="og:image" content="https://viniciussjv.github.io/enki/img/logo.png">
 <style>
-@font-face{font-family:"Noto Sans Cuneiform";src:url(../fonts/cuneiform.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{color-scheme:dark;--lapis:#16286b;--deep:#0e1a4a;--clay:#d8a273;--dark:#3b1c0b;--bone:#f6efe4;--soft:#c3cbea;--gold:#f0b93a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--lapis);color:var(--bone);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(33px,4.1vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}
-h3{font-size:20px;line-height:1.3;margin:0}p{margin:0;max-width:62ch}
-a{color:inherit;text-underline-offset:4px}
-code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}code{overflow-wrap:anywhere}
-button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:8px;padding:8px 18px;font-weight:600}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
-nav{padding:18px max(5vw,18px)}nav .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
-nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
-.logo{font:400 24px "Young Serif",Georgia,serif;margin-right:auto}
-.cune{font-family:"Noto Sans Cuneiform",sans-serif}
-.hero{padding-top:clamp(20px,3vw,44px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
-.lead{font-size:19px;color:var(--soft);margin:22px 0 28px}
+:root{color-scheme:dark;--bg:#050506;--up:#101114;--line:#2a2c33;--ink:#f3f4f6;--soft:#a4a8b3;--go:#7db2ff;--goink:#04122b}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,.55vw + 10px,20px)/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1;margin:0;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(42px,7.6vw,132px)}h2{font-size:clamp(30px,3.7vw,60px);line-height:1.06}
+h3{font-size:1.2em;line-height:1.3;margin:0}p{margin:0;max-width:60ch}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:#5b606c}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.84em;font-variant-ligatures:none}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;min-height:44px;border:0;border-radius:999px;padding:8px 22px;font-weight:600}
+:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+.band{padding:clamp(52px,6.5vw,120px) max(4.5vw,18px)}.in{max-width:1560px;margin:auto}
+nav{padding:20px max(4.5vw,18px)}nav .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+nav a{text-decoration:none;padding:8px 0;color:var(--soft)}nav a:hover{color:var(--ink)}
+nav .logo{display:flex;align-items:center;gap:11px;margin-right:auto;color:var(--ink);font-weight:700;font-size:1.2em;letter-spacing:-.02em}
+.logo svg{height:26px}
+.hero{padding-top:clamp(36px,5vw,90px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 60px;align-items:end;margin-top:clamp(24px,2.8vw,48px)}
+.lead{font-size:1.18em;color:var(--soft);max-width:44ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:8px;background:var(--gold);color:#241500;text-decoration:none;font-weight:600}
-.btn.alt{background:none;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--soft)}
-.tablet{position:relative;color:var(--dark);background:linear-gradient(155deg,#e9bd92,#d8a273 45%,#bd8152);border-radius:46px 38px 52px 40px/40px 50px 38px 54px;padding:clamp(26px,3.4vw,42px);box-shadow:inset 3px 4px 0 #f4d3b1,inset -8px -12px 0 #a66b3f,0 26px 0 -8px var(--deep)}
-.tablet .cune{font-size:clamp(34px,4.6vw,54px);line-height:1.2;color:#6b3a1b;text-shadow:1px 1.5px 0 #f0cba6}
-.tablet dl{margin:14px 0 0}.tablet dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:9px 0;border-bottom:1.5px solid #a9703f}
-.tablet dt{font-weight:600}.tablet dd{margin:0;text-align:right}
-.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:112px;margin-top:16px;padding-right:128px}
-.act button{background:var(--dark);color:#ffe9d3}
-.act p{font-weight:600;flex:1 1 100%}
-.seal{position:absolute;right:clamp(22px,3vw,40px);bottom:clamp(26px,3vw,38px);width:112px;height:112px;border-radius:50%;background:var(--lapis);color:var(--bone);display:grid;place-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 4px var(--lapis),inset 0 0 0 6px var(--gold);transform:rotate(-9deg);opacity:0}
-.seal .cune{font-size:21px;color:var(--gold);text-shadow:none}
-.on .seal{opacity:1;animation:hit .28s ease-out}
-@keyframes hit{from{transform:rotate(-2deg) scale(1.7);opacity:0}}
-.note{font-size:14px;color:var(--soft);margin-top:34px}
-.clay{background:var(--clay);color:var(--dark)}.deep{background:var(--deep)}
-.steps{list-style:none;margin:36px 0 0;padding:0}
-.steps li{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,20fr) minmax(0,13fr);gap:8px 36px;padding:24px 0;border-top:1.5px solid #9c643a}
-.steps code{font-size:16px;font-weight:600}.you{font-weight:600}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:36px}
-.two p{margin:8px 0 16px;color:var(--soft)}
-pre{margin:0;padding:18px 20px;background:#081033;border-radius:10px;overflow-x:auto;line-height:1.75}
-pre b{color:#ff9d8a;font-weight:500}pre i{color:#8fdcff;font-style:normal}
-.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;background:#081033;border-radius:10px;padding-right:12px}
-.cmd button{background:var(--bone);color:var(--deep)}
-.inst h3{margin-top:28px}
-.name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.name .cune{font-size:clamp(64px,11vw,150px);line-height:1.1;color:#6b3a1b}
-.name p{margin-top:16px}
-footer{background:var(--deep);padding:28px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
-@media(max-width:560px){.cmd{grid-template-columns:minmax(0,1fr);padding:0 0 14px;gap:0}.cmd button{margin:0 20px;justify-self:start}pre{font-size:13px}}
-@media(max-width:860px){.hero .in,.two,.name{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 26px;border-radius:999px;background:var(--ink);color:#08090b;text-decoration:none;font-weight:600}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #50545f}
+.rail{list-style:none;margin:clamp(48px,6vw,104px) 0 0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.rail li{position:relative;padding:44px 12px 0 0;line-height:1.3;color:var(--soft)}
+.rail li::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line)}
+.rail li:last-child::before{display:none}
+.rail li::after{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid #50545f}
+.rail li.h::after{border-color:var(--go)}
+.rail b{display:block;color:var(--ink);font-weight:600}.rail span{font-size:.82em}.rail .h span{color:var(--go)}
+.rail li.past::before{background:var(--ink)}.rail li.past::after{background:var(--ink);border-color:var(--ink)}
+.rail li.h.past::after{background:var(--go);border-color:var(--go)}
+.rail li.now::after{box-shadow:0 0 0 7px #7db2ff40}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.ctl button{background:var(--go);color:var(--goink);min-height:50px}.ctl p{font-weight:600}
+.note{font-size:.86em;color:var(--soft);margin-top:28px}
+.up{background:var(--up)}
+.steps{list-style:none;margin:clamp(28px,3.4vw,56px) 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,20fr) minmax(0,12fr);gap:8px 40px;padding:28px 0;border-top:1px solid #34363f}
+.steps code{font-weight:600}.steps p{color:var(--soft)}.steps .you{color:var(--go);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,90px);margin-top:clamp(28px,3.4vw,56px)}
+.two p{margin:10px 0 22px;color:var(--soft)}
+pre{margin:0;overflow-x:auto;line-height:1.8}
+.two pre{border-left:0;border-top:1px solid var(--line);padding-top:20px}
+pre b{color:#ff9e94;font-weight:500}pre i{color:var(--go);font-style:normal}
+.inst .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px clamp(36px,6vw,110px)}
+.inst .lead{margin-top:20px}.inst h3:not(:first-child){margin-top:34px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:10px;padding:16px 0;border-top:1px solid #34363f}
+.cmd button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #50545f}
+.name{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px clamp(36px,6vw,110px)}.name svg{height:clamp(84px,7vw,128px);max-width:100%;display:block;margin-top:34px}.name .note{font-size:.86em;margin-top:16px}.name div+div p+p{margin-top:20px}.name p{font-size:1.12em;color:var(--soft)}
+footer{padding:30px max(4.5vw,18px);border-top:1px solid var(--line);color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 30px}
+@media(max-width:900px){.top,.two,.name,.inst .in{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}
+.rail{grid-template-columns:minmax(0,1fr)}.rail li{padding:0 0 22px 40px}.rail li::before{left:8px;right:auto;top:14px;bottom:-6px;width:4px;height:auto}}
+@media(max-width:560px){.cmd{grid-template-columns:minmax(0,1fr)}.cmd button{justify-self:start}}
+@media(prefers-reduced-motion:no-preference){.rail li::before,.rail li::after{transition:background .25s,border-color .25s,box-shadow .25s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="logo" href="./">Enki</a><a href="#how">Como funciona</a><a href="#install">Instalar</a><a href="https://github.com/ViniciusSJV/enki">GitHub</a><a href="../" lang="en">English</a></div></nav>
+<nav><div class="in"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><path fill="#7db2ff" d="M46.5 100Q46.5 88.6 46 78.3Q45.6 68 44.9 59Q37.7 68.3 32.5 76.3Q27.4 84.3 23.7 90.7Q17.2 80.2 5.7 72.6Q12 69 20 63.8Q27.9 58.6 37.4 51.4Q25.7 52.9 16.4 54.9Q7.1 56.8 0 58.8Q1.4 52.1 1.4 45.8Q1.4 39.4 0 33.4Q6.2 35.1 14.2 36.9Q22.1 38.6 31.7 40Q24.1 34.3 17.4 30.1Q10.7 25.8 5.2 22.6Q16.7 15 23.2 4.6Q26.5 10.4 31.2 17.6Q35.8 24.9 42.1 33.3Q40.6 23 38.8 14.7Q37 6.5 35.3 0Q41.3 1.4 47.6 1.4Q54 1.4 60.7 0Q58.7 7.3 56.8 16.9Q54.8 26.5 53.2 38.7Q60.4 32.7 68.2 25.5Q75.9 18.3 84.3 9.9L86.4 12Q78.1 20.4 71 28.1Q63.9 35.8 57.8 43Q67.1 43.8 77.7 44.2Q88.2 44.6 100 44.6V47.6Q87.3 47.6 76 48.1Q64.7 48.6 55 49.5Q61.3 57.2 69 65.7Q76.8 74.2 86 83.3L83.8 85.4Q75 76.7 66.9 69.2Q58.7 61.7 51.3 55.4Q50.5 65.1 50 76.2Q49.5 87.4 49.5 100Z"/></svg>Enki</a><a href="#how">Como funciona</a><a href="#install">Instalar</a><a href="https://github.com/ViniciusSJV/enki">GitHub</a><a href="../" lang="en">English</a></div></nav>
 <main>
 <section class="band hero"><div class="in">
-<div><h1>O agente propõe.<br>A pessoa valida.</h1><p class="lead">Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.</p><div class="cta"><a class="btn" href="#install">Instalar o Enki</a><a class="btn alt" href="https://github.com/ViniciusSJV/enki/blob/main/README.pt-BR.md">Ler o guia</a></div></div>
-<div><div class="tablet" id="tablet">
-<div class="cune" aria-hidden="true">𒀭𒂗𒆠</div>
-<h3>Passo 01, parada P1</h3>
-<dl><div><dt>Previsão</dt><dd>escrita antes de rodar</dd></div><div><dt>Fora da previsão</dt><dd>nada</dd></div><div><dt>Testes com a regra desligada</dt><dd>falham, como devem</dd></div><div><dt>Revisor separado</dt><dd>nada que impeça</dd></div></dl>
-<div class="act"><p id="say" aria-live="polite">Parado. Sem commit ainda.</p><button id="stamp" type="button">Escrever "validado"</button></div>
-<div class="seal" aria-hidden="true"><span class="cune">𒀭𒂗𒆠</span>validado</div>
-</div><p class="note">Relatório de exemplo. Aperte o botão para ver o que a sua palavra libera.</p></div>
+<h1>O agente propõe.<br>A pessoa valida.</h1>
+<div class="top"><p class="lead">Uma skill para o Claude Code que conduz um projeto por specs, passos e paradas. Nada vira commit sem a sua palavra.</p><div class="cta"><a class="btn" href="#install">Instalar o Enki</a><a class="btn alt" href="https://github.com/ViniciusSJV/enki/blob/main/README.pt-BR.md">Ler o guia</a></div></div>
+<ol class="rail" id="rail"><li><b>Medir</b><span>agente</span></li><li class="h"><b>Decidir</b><span>você</span></li><li><b>Escrever a spec</b><span>agente</span></li><li class="h"><b>Validar a spec</b><span>você</span></li><li><b>Prever</b><span>agente</span></li><li><b>Mudar e testar</b><span>agente</span></li><li><b>Portão e revisor</b><span>agente</span></li><li class="h"><b>Dizer "validado"</b><span>você</span></li><li><b>Commit e CI</b><span>agente</span></li></ol>
+<div class="ctl"><button id="go" type="button">Decidir</button><p id="say" aria-live="polite">Parado: o agente trouxe as opções e espera você.</p></div>
+<p class="note">As paradas azuis são suas: o agente espera ali até você decidir.</p>
 </div></section>
-<section class="band clay" id="how"><div class="in"><h2>Quatro comandos levam um passo da ideia ao CI verde</h2><ol class="steps"><li><code>/enki start</code><p>Pergunta o objetivo, mapeia o código e escreve o plano, as decisões e a página de estado.</p><p class="you">Você valida o mapa</p></li><li><code>/enki document 01</code><p>Mede o problema, traz as decisões uma por vez e escreve a spec. Nada de código ainda.</p><p class="you">Você decide e valida a spec</p></li><li><code>/enki implement 01 P1</code><p>Escreve a previsão, muda o código, passa no portão, chama o revisor e relata.</p><p class="you">Você escreve "validado"</p></li><li><code>/enki close 01</code><p>Mostra cada diferença da linha de base e depois confere o CI job a job. Cancelado não é verde.</p><p class="you">Você libera a linha de base nova</p></li></ol></div></section>
-<section class="band deep"><div class="in"><h2>O que para antes de chegar em você</h2><div class="two">
+<section class="band up" id="how"><div class="in"><h2>Quatro comandos levam um passo da ideia ao CI verde</h2><ol class="steps"><li><code>/enki start</code><p>Pergunta o objetivo, mapeia o código e escreve o plano, as decisões e a página de estado.</p><p class="you">Você valida o mapa</p></li><li><code>/enki document 01</code><p>Mede o problema, traz as decisões uma por vez e escreve a spec. Nada de código ainda.</p><p class="you">Você decide e valida a spec</p></li><li><code>/enki implement 01 P1</code><p>Escreve a previsão, muda o código, passa no portão, chama o revisor e relata.</p><p class="you">Você escreve "validado"</p></li><li><code>/enki close 01</code><p>Mostra cada diferença da linha de base e depois confere o CI job a job. Cancelado não é verde.</p><p class="you">Você libera a linha de base nova</p></li></ol></div></section>
+<section class="band"><div class="in"><h2>O que para antes de chegar em você</h2><div class="two">
 <div><h3>A trava recusa o atalho</h3><p>Um hook do Claude Code nega push forçado, verificação pulada e coautoria. Commit e push sempre perguntam.</p><pre tabindex="0">$ git push --force
 <b>Push forcado nao e permitido: ele reescreve o historico.</b>
 $ git commit --no-verify
@@ -96,22 +97,23 @@ MUDOU  PL-007: certa -&gt; nao_sei
 perdeu uma certa</b>
 REPROVADO</pre></div>
 </div><p class="note">A skill e as mensagens são em português; os nomes de arquivos e comandos, em inglês.</p></div></section>
-<section class="band inst" id="install"><div class="in"><h2>Instale em um minuto</h2><p class="lead" style="margin-bottom:0">Precisa do Claude Code e do Node 18 ou mais novo. Depois, abra uma sessão nova.</p>
-<h3>Bash</h3><div class="cmd"><pre tabindex="0">git clone https://github.com/ViniciusSJV/enki.git
+<section class="band up inst" id="install"><div class="in"><div><h2>Instale em um minuto</h2><p class="lead">Precisa do Claude Code e do Node 18 ou mais novo. Depois, abra uma sessão nova.</p><p class="note">As travas evitam esquecimento, não má-fé: um comando escondido num script passa. Para correção pequena e isolada, dispense o Enki.</p></div>
+<div><h3>Bash</h3><div class="cmd"><pre tabindex="0">git clone https://github.com/ViniciusSJV/enki.git
 mkdir -p ~/.claude/skills
 cp -r enki/skills/enki ~/.claude/skills/</pre><button type="button">Copiar</button></div>
 <h3>PowerShell</h3><div class="cmd"><pre tabindex="0">git clone https://github.com/ViniciusSJV/enki.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force enki\skills\enki "$HOME\.claude\skills\"</pre><button type="button">Copiar</button></div>
-<h3>Depois, no seu projeto</h3><div class="cmd"><pre tabindex="0">/enki start</pre><button type="button">Copiar</button></div>
-<p class="note">As travas evitam esquecimento, não má-fé: um comando escondido num script passa. Para correção pequena e isolada, dispense o Enki.</p></div></section>
-<section class="band clay"><div class="in name"><div class="cune" aria-hidden="true">𒀭𒂗𒆠</div><div><h2>Por que Enki</h2><p>Em <em>Snow Crash</em>, de Neal Stephenson, os <em>me</em> são as regras que programavam a sociedade suméria. Enki sabia escrever novos, e fez as pessoas pensarem por conta própria.</p><p>É a mesma ideia: as regras conduzem o trabalho, a pessoa decide. O método nasceu no <a href="https://github.com/ViniciusSJV/librarian">Librarian</a>.</p></div></div></section>
+<h3>Depois, no seu projeto</h3><div class="cmd"><pre tabindex="0">/enki start</pre><button type="button">Copiar</button></div></div></div></section>
+<section class="band"><div class="in name"><div><h2>Por que Enki</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 128" aria-hidden="true"><path fill="#7db2ff" d="M46.5 114Q46.5 102.6 46 92.3Q45.6 82 44.9 73Q37.7 82.3 32.5 90.3Q27.4 98.3 23.7 104.7Q17.2 94.2 5.7 86.6Q12 83 20 77.8Q27.9 72.6 37.4 65.4Q25.7 66.9 16.4 68.9Q7.1 70.8 0 72.8Q1.4 66.1 1.4 59.8Q1.4 53.4 0 47.4Q6.2 49.1 14.2 50.9Q22.1 52.6 31.7 54Q24.1 48.3 17.4 44.1Q10.7 39.8 5.2 36.6Q16.7 29 23.2 18.6Q26.5 24.4 31.2 31.6Q35.8 38.9 42.1 47.3Q40.6 37 38.8 28.7Q37 20.5 35.3 14Q41.3 15.4 47.6 15.4Q54 15.4 60.7 14Q58.7 21.3 56.8 30.9Q54.8 40.5 53.2 52.7Q60.4 46.7 68.2 39.5Q75.9 32.3 84.3 23.9L86.4 26Q78.1 34.4 71 42.1Q63.9 49.8 57.8 57Q67.1 57.8 77.7 58.2Q88.2 58.6 100 58.6V61.6Q87.3 61.6 76 62.1Q64.7 62.6 55 63.5Q61.3 71.2 69 79.7Q76.8 88.2 86 97.3L83.8 99.4Q75 90.7 66.9 83.2Q58.7 75.7 51.3 69.4Q50.5 79.1 50 90.2Q49.5 101.4 49.5 114ZM138.5 116.9Q137.3 110.9 135.9 107.6Q134.4 104.3 132.9 102Q131.3 99.8 129.8 97.2Q126.5 98 123.2 99.2Q119.9 100.4 116 101.8Q117.1 95.5 117.1 89.4Q117.1 83.3 116 76.4Q121.2 78.3 126.3 79.8Q131.4 81.3 138.2 82.5Q144.9 83.6 154.6 84.5Q164.3 85.3 178.7 86Q179 86 179 85.8Q178.1 73.6 177.3 64.8Q176.5 56 175.7 49.7Q175 43.3 174.1 38.4Q173.2 33.5 172.2 29.3Q171.2 25.1 170 20.8Q168.8 16.5 167.3 11.1Q173.3 12.5 179.7 12.5Q186 12.5 192.8 11.1Q191.6 15.5 190.5 19.5Q189.5 23.5 188.5 27.9Q190.9 28.3 194.5 29Q198.1 29.7 202 30.3Q200.9 25.7 199.7 21.3Q198.4 16.9 196.8 11.1Q202.8 12.5 209.2 12.5Q215.5 12.5 222.2 11.1Q220.8 16.4 219.6 21.1Q218.4 25.9 217.4 31.2Q216.4 36.5 215.6 43.3Q214.8 50.1 214.2 59.4Q213.5 68.7 213.1 81.5Q215.4 79.2 217.8 76.7Q220.1 74.2 222.4 71.6L224.4 72.8Q221 78.9 218.5 83.8Q216 88.6 213.6 92.4Q215.3 95.2 218.3 99.6Q221.3 104 225.6 109.6L223.7 111.1Q219.4 107.3 216 104.4Q212.6 101.4 209.6 99.1H209.4V98.8Q207.2 97 205.1 95.4Q203 93.9 201 92.4L208.5 85.9Q208.3 82.5 208 79.4Q207.7 76.3 207.5 73.5Q204 74 200.2 74.5Q196.4 75 193.2 75.6Q190.4 80.8 188.3 84.9Q186.2 88.9 184.2 92.4Q185.8 95.2 188.8 99.6Q191.8 104 196.1 109.6L194.2 111.1Q189.9 107.3 186.5 104.4Q183.1 101.4 180.2 99.1H179.9V98.8Q177.7 97 175.6 95.4Q173.5 93.9 171.5 92.4L173.8 90.5Q162 91.8 153.9 92.8Q145.8 93.9 140.2 94.9Q134.6 95.9 130 97.2Q132.4 97.7 134.8 97.8Q137.1 98 139.6 98Q142.1 98 144.6 97.8Q147.1 97.5 150 97.1Q148.4 99.7 146.8 102Q145.2 104.3 143.8 107.6Q142.4 110.9 141.1 116.9ZM183.6 81.5 188.3 76.7 186.5 77.3Q186.8 76 186.9 74.7Q187 73.5 187 72.2Q187 69.8 186.5 67.8Q187.8 68.4 191.3 69.1Q194.8 69.8 199.1 70.5Q203.5 71.3 207.4 71.7L206.3 60Q202.4 60.6 198.3 61.3Q194.2 61.9 191 62.5Q187.8 63.1 186.5 63.7Q186.8 62.4 186.9 61.2Q187 59.9 187 58.6Q187 56.3 186.5 54.3Q187.7 54.7 190.9 55.5Q194.1 56.2 198.2 56.8Q202.3 57.5 206.2 58Q205.9 54.9 205.6 52Q205.3 49.2 204.9 46.7Q201.1 47.2 197.3 47.8Q193.5 48.4 190.6 49Q187.7 49.6 186.5 50.1Q186.8 48.8 186.9 47.6Q187 46.4 187 45.1Q187 42.7 186.5 40.7Q187.7 41.2 190.5 41.8Q193.4 42.5 197.1 43.1Q200.8 43.7 204.4 44.2Q204 41.2 203.6 38.5Q203.1 35.9 202.6 33.5Q197.8 34.2 193.4 34.9Q189 35.6 187 36.3Q185.8 43.9 185 54.6Q184.2 65.2 183.6 81.5ZM305.7 125.4 303.8 123.6Q300.2 120.1 294.9 115.2Q289.7 110.3 283.6 104.7Q277.5 99.1 271.3 93.5Q265.1 88 259.4 83.2Q253.7 78.3 249 74.8Q244.4 71.4 241.6 70Q245.4 67.7 248.6 65.1Q251.8 62.4 254.9 58.6L253.9 59.5L252 57.7Q255.7 53.1 260.7 47Q265.7 40.9 271.1 34.4Q276.5 27.9 281.2 21.7Q286 15.5 289.4 10.5Q292.8 5.5 293.9 2.6Q299.3 9.6 305.6 13.5Q311.8 9.7 317.4 2.6Q318.4 5.5 321.9 10.5Q325.3 15.5 330.1 21.7Q334.8 27.9 340.2 34.4Q345.6 40.9 350.6 47Q355.6 53.1 359.2 57.7L357.4 59.5L357 59.2Q360.1 62.8 363.1 65.3Q366.2 67.8 369.9 70Q367 71.4 362.2 75Q357.5 78.6 351.5 83.6Q345.6 88.7 339.1 94.5Q332.7 100.3 326.4 106Q320.1 111.7 314.8 116.8Q309.5 121.8 305.7 125.4ZM305.5 121.5Q309.6 116.4 315.7 109.2Q321.9 102 328.3 94.4Q321.5 95.1 314.6 96.1Q307.7 97.2 302 98.4Q296.4 99.7 292.8 101.1Q293.6 97.3 293.6 92.6Q293.6 88.1 292.8 84.2Q296 85.5 302.3 86.8Q308.5 88 316.3 89.1Q324 90.1 331.4 90.7Q334.5 86.9 337.5 83.3Q340.5 79.6 343.1 76.2Q336.2 76.8 328.6 77.6Q321 78.3 313.8 79.2Q306.6 80.1 301.1 81.1Q295.6 82.1 292.8 83.2Q293.6 79.4 293.6 74.7Q293.6 70.2 292.8 66.3Q295.2 67.2 301.1 68.2Q307 69.2 314.8 70.1Q322.6 70.9 330.8 71.6Q339 72.3 345.8 72.8Q349.6 68 352.3 64.1Q355 60.2 355.8 58L354.9 57.2Q349.9 57.7 343 58.3Q336.1 58.9 328.5 59.6Q320.9 60.4 313.8 61.3Q306.6 62.2 301.1 63.1Q295.6 64.1 292.8 65.1Q293.6 61.3 293.6 56.6Q293.6 52.1 292.8 48.3Q295 49.1 300.1 50Q305.2 50.9 312.1 51.7Q318.9 52.5 326.3 53.2Q333.8 53.9 340.7 54.4Q347.7 54.9 352.8 55.1Q349 51.6 344.6 47.7Q340.3 43.8 335.8 39.8Q328 40.6 319.6 41.7Q311.1 42.8 304.1 44.2Q297 45.5 292.8 47.2Q293.6 43.4 293.6 38.7Q293.6 34.2 292.8 30.3Q295.2 31.3 299.5 32.3Q303.8 33.3 309.4 34.1Q314.9 34.9 320.9 35.6Q326.8 36.3 332.5 36.8Q324.9 30.2 317.7 24.6Q310.5 18.9 305.6 16.1Q301.1 18.7 294.8 23.6Q288.5 28.6 281.4 34.6Q274.3 40.7 267.6 46.8Q260.8 53 255.5 58Q256.4 60.4 259.6 64.9Q262.8 69.5 267.4 75.3Q272 81.2 277.3 87.6Q282.6 94 287.8 100.3Q293.1 106.6 297.7 112.1Q302.4 117.6 305.5 121.5Z"/></svg><p class="note">O nome em cuneiforme: a marca de um deus, senhor, terra.</p></div><div><p>Em <em>Snow Crash</em>, de Neal Stephenson, os <em>me</em> são as regras que programavam a sociedade suméria. Enki sabia escrever novos, e fez as pessoas pensarem por conta própria.</p><p>É a mesma ideia: as regras conduzem o trabalho, a pessoa decide. O método nasceu no <a href="https://github.com/ViniciusSJV/librarian">Librarian</a>.</p></div></div></section>
 </main>
 <footer><div class="in"><span>Apache 2.0</span><a href="https://github.com/ViniciusSJV/enki">GitHub</a><a href="https://github.com/ViniciusSJV/librarian">Librarian</a><a href="https://github.com/ViniciusSJV">ViniciusSJV</a></div></footer>
 <script>{
-const tab=document.getElementById('tablet'),say=document.getElementById('say'),st=document.getElementById('stamp');
-const T={"wait": "Parado. Sem commit ainda.", "press": "Escrever \"validado\"", "done": "Commit liberado. O push ainda espera você.", "again": "Recomeçar", "copy": "Copiar", "copied": "Copiado", "sel": "Selecionado"};
-st.onclick=()=>{const on=tab.classList.toggle('on');say.textContent=on?T.done:T.wait;st.textContent=on?T.again:T.press};
+const T={"btn": ["Decidir", "Validar a spec", "Escrever \"validado\"", "Recomeçar"], "say": ["Parado: o agente trouxe as opções e espera você.", "Parado: a spec está pronta, sem código ainda.", "Parado: o relatório está pronto, sem commit ainda.", "Commit feito e CI verde. O push saiu porque você pediu."], "copy": "Copiar", "copied": "Copiado", "sel": "Selecionado"},li=[...document.querySelectorAll('#rail li')],go=document.getElementById('go'),say=document.getElementById('say');
+const human=li.map((x,i)=>x.classList.contains('h')?i:-1).filter(i=>i>=0);let k=0;
+const show=()=>{const at=k<human.length?human[k]:li.length;li.forEach((x,i)=>{x.classList.toggle('past',i<at);x.classList.toggle('now',i===at)});
+go.textContent=T.btn[k];say.textContent=T.say[k]};
+go.onclick=()=>{k=(k+1)%(human.length+1);show()};show();
 for(const b of document.querySelectorAll('.cmd button'))b.onclick=async()=>{const p=b.previousElementSibling;let ok=true;
 try{await navigator.clipboard.writeText(p.textContent)}catch{ok=false;const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 b.textContent=ok?T.copied:T.sel;setTimeout(()=>b.textContent=T.copy,1800)};

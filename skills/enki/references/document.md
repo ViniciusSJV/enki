@@ -31,6 +31,10 @@ Cada decisão tomada vai na hora para a caixa de entrada (`docs/plan/inbox.md`, 
 
 **Pare.** Commit só depois do "validado". A spec validada é o contrato do passo.
 
+## Se faltar número para decidir
+
+Não chute: proponha um passo só de medição ([exceptions.md](exceptions.md)).
+
 ## Como dividir em paradas
 
 - Uma parada por commit. Limpeza, correção e regra nova nunca vão no mesmo commit.

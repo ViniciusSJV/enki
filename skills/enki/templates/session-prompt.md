@@ -13,3 +13,6 @@ Escreva a previsão, com hash, antes de rodar.
 **Pare se:** aparecer erro grave; algo mudar fora da previsão; precisar instalar ferramenta; a spec se contradisser.
 
 **Entregue** `docs/reports/step-NN/stop-N.md` e o diff em <caminho>. Pare antes do commit.
+
+Sessão: <nova | a mesma>.
+Você me traz: <arquivos, e só esses>.

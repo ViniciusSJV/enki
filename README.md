@@ -1,3 +1,5 @@
+<img src="docs/img/logo.svg" alt="Enki" width="360">
+
 # Enki
 
 **English** · [Português](README.pt-BR.md) · [Site](https://viniciussjv.github.io/enki/)
@@ -7,6 +9,12 @@
 Enki is a Claude Code skill that runs a project through specs, steps and stops, with human validation, a regression gate, and a green CI to close.
 
 ![The Enki flow](docs/img/flow.png)
+
+## What it is
+
+Enki is a way of working packaged as a skill. It turns "ask the agent and hope" into a process with a beginning, a middle and an end: measure, decide, write the spec, forecast, change, check and close. The agent does the heavy lifting; the decisions, the truth used to measure and the go-ahead belong to a person. Everything stays in the repository, so any new session picks up where the last one stopped.
+
+It suits changes where a mistake is expensive or slow to show. It is not an autonomous agent, nor a substitute for tests or review.
 
 ## Why it exists
 
@@ -78,6 +86,7 @@ It shows the candidate baseline and waits for your permission to record it. The 
 | `/enki implement NN PN` | do one stop |
 | `/enki review` | assess the report of a stop, in another session |
 | `/enki close NN` | close the step |
+| `/enki truth` | build, in batches, the truth the gate uses |
 | `/enki status` | find out where we stopped |
 
 ## What it creates in your project
@@ -88,6 +97,8 @@ docs/plan/status.md           where we are and the next work
 docs/plan/plan.md             the steps and their order
 docs/plan/decisions.md        index of the decisions
 docs/plan/spec-NN-name.md     the contract of each step
+docs/plan/inbox.md            decisions not transcribed yet
+docs/plan/handoff.md          where the conversation stopped
 docs/reports/step-NN/         the evidence of each stop
 tools/enki/                   the scripts, if you accept the guards
 ```

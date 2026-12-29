@@ -12,7 +12,7 @@
 | Renderização, tela | imagens de referência com tolerância | elemento que some |
 | IA, agentes | conjunto de perguntas com resposta e fonte validadas | afirmação sem evidência |
 
-- A verdade é da pessoa. O agente propõe a ficha; ela confere no fonte.
+- A verdade é da pessoa. O agente propõe a ficha; ela confere no fonte. O passo a passo está em [truth.md](truth.md).
 - Sorteie com semente e por estratos, para os casos raros entrarem.
 - Ferramenta externa serve de régua, não de fonte.
 - A verdade validada só muda em passo próprio. Nunca para um passo passar.
@@ -28,10 +28,20 @@ O medidor do projeto grava um JSON com a categoria de cada caso:
 
 A previsão tem só o que muda: `{ "PL-002": "certa" }`. Caso que sai da medição é previsto como `"ausente"`.
 
+Os scripts ficam em `tools/enki/` do projeto. Sem as travas instaladas, use os da pasta `scripts/` desta skill.
+
+**A primeira linha de base,** quando ainda não há com o que comparar:
+
 ```
-node gate.js --hash forecast.json
-node gate.js --base base.json --novo new.json --previsao forecast.json --grave errada --certas certa
-node gate.js --base base.json --novo new.json --previsao forecast.json --grave errada --certas certa \
+node tools/enki/gate.js --novo new.json --grave errada --certas certa --gravar-base base.json --aprovado-por "Nome, 2026-01-31"
+```
+
+**Nas paradas:**
+
+```
+node tools/enki/gate.js --hash forecast.json
+node tools/enki/gate.js --base base.json --novo new.json --previsao forecast.json --grave errada --certas certa
+node tools/enki/gate.js --base base.json --novo new.json --previsao forecast.json --grave errada --certas certa \
   --gravar-base base.json --aprovado-por "Nome, 2026-01-31"
 ```
 

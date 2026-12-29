@@ -15,6 +15,20 @@ O método nasceu na reestruturação do [Librarian](https://github.com/ViniciusS
 | A verdade validada não muda junto com a regra | ela é a régua; ajuste, só em passo próprio e validado | RD-21, RD-57 |
 | Congelar o que não é do passo | trabalho paralelo muda o que se está medindo | RD-27 |
 | Na dúvida, o código fica sem uso, não apagado | peças que uma fase futura pode reaproveitar | RD-23 |
+| Verdade em lotes, com "como conferiu" | separar o que a pessoa abriu do que só leu na ficha | RD-231 |
+| Sorteio com semente e estratos | a mesma amostra de novo; casos raros dentro | RD-119, RD-207 |
+| Medir antes de decidir uma troca grande | número antes de reabrir o plano | RD-237, RD-308 |
+| Só o conjunto exato de falhas conhecidas | aceitar qualquer falha esconderia uma quebra futura | RD-68 |
+| Nova tentativa só para causa externa | repetir tudo esconde defeito | RD-73 |
+| Dividir sem renumerar | as decisões citam os números antigos | RD-147, RD-193 |
+| Defeito antigo em commit próprio | não misturar correção com regra nova | RD-292, RD-294 |
+| Limite com contagem e hora de recontar | limite sem gatilho é esquecido | RD-301, RD-316 |
+| Dado original só depois do ensaio | cópia, hash previsto, backup, original | RD-154 |
+| Texto validado ganha nota, não reescrita | a validação valia para o texto antigo | RD-248 |
+| Limpeza só depois do CI verde e do sim | apagar cedo tira a prova | RD-235, RD-276 |
+| Projeto novo começa por uma amostra | o resultado de um projeto não vale para outro | RD-133 |
+| Fim de linha fixo | o mesmo arquivo tinha hash diferente no Windows | RD-157 |
+| Passagem de sessão | a sessão nova não vê a conversa | prática do projeto |
 | Caixa de entrada de decisões | decisões tomadas em conversas se perderam | prática do projeto |
 
 ## Ajustes desta skill em relação ao original
@@ -29,4 +43,5 @@ Estes não existem no Librarian. São correções propostas para problemas visto
 | O portão recusa gravar a linha de base se reprovou | o original grava sempre; só a disciplina impede |
 | `fail-fast: false` no CI | um sistema que falha cancela o outro |
 | Parte do portão no CI | o CI roda só os testes |
+| Passagem com um bloco só | a do original empilhou dezenas de blocos "histórico" |
 | Travas no Claude Code para commit e push | a regra existia só como texto |

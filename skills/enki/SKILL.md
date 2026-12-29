@@ -1,7 +1,7 @@
 ---
 name: enki
 description: Conduz um projeto de código por specs, passos e paradas, com validação humana, portão contra regressão e CI verde. Use para começar o método num projeto, medir e escrever a spec de um passo, implementar uma parada, fechar um passo, avaliar o relatório de uma parada ou retomar de onde parou. Não use para correção pequena e isolada, a menos que a pessoa peça o método.
-argument-hint: "[start | document | implement | close | review | status] [passo]"
+argument-hint: "[start | document | implement | close | review | truth | status] [passo]"
 ---
 
 # Enki: parada a parada
@@ -21,11 +21,12 @@ Se o pedido não disser a fase, leia `docs/plan/status.md` e deduza. Se o arquiv
 | `implement` | há spec validada e autorização para o passo | [implement.md](references/implement.md) | relatório da parada, sem commit |
 | `close` | todas as paradas de código foram validadas | [close.md](references/close.md) | CI verde e estado atualizado |
 | `review` | chegou um relatório de parada para julgar | [review.md](references/review.md) | recomendação e lista do que a pessoa confere |
-| `status` | "onde paramos?" | só o `status.md` e o `git status` | resposta curta, sem mudar nada |
+| `truth` | falta verdade validada para o portão medir | [truth.md](references/truth.md) | lotes conferidos pela pessoa |
+| `status` | "onde paramos?" | só o `status.md`, o `handoff.md` e o `git status` | resposta curta, sem mudar nada |
 
-A pessoa pode escrever a fase em português (começar, documentar, implementar, fechar, avaliar, estado): vale igual.
+A pessoa pode escrever a fase em português (começar, documentar, implementar, fechar, avaliar, verdade, estado): vale igual.
 
-Leia só a referência da fase. Ao criar um portão ou uma régua, leia também [gate.md](references/gate.md). O porquê de cada regra está em [rules.md](references/rules.md). O desenho do fluxo está em [flow.md](references/flow.md).
+Leia só a referência da fase. Saiu do caminho reto (defeito antigo, passo que cresceu, teste instável, dado original)? Leia [exceptions.md](references/exceptions.md). Ao terminar uma conversa ou passar o trabalho adiante, siga [handoff.md](references/handoff.md). Ao criar um portão ou uma régua, leia também [gate.md](references/gate.md). O porquê de cada regra está em [rules.md](references/rules.md). O desenho do fluxo está em [flow.md](references/flow.md).
 
 ## 2. Escolha o tamanho do processo
 
@@ -78,4 +79,4 @@ Os scripts só precisam de Node 18 ou mais novo.
 - `scripts/ci-green.js`: confere o CI de um commit, job a job, pela API do GitHub.
 - `scripts/git-guard.js`: hook que barra push forçado, `--no-verify` e coautoria. A instalação está em [start.md](references/start.md).
 - `agents/stop-reviewer.md`: subagente que confere a parada sem ter participado dela.
-- `templates/`: spec, parada, estado, plano, decisões, `CLAUDE.md`, prompt de sessão e CI.
+- `templates/`: spec, parada, estado, passagem, plano, decisões, `CLAUDE.md`, prompt de sessão e CI.

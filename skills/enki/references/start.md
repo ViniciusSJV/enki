@@ -23,6 +23,7 @@ Use os modelos de `templates/`:
 | `docs/plan/plan.md` | os passos, a ordem, o objetivo de cada um e de que dependem | uma linha por passo na tabela |
 | `docs/plan/decisions.md` | índice: uma linha por decisão, com link | o texto fica em `docs/plan/decisions/step-NN.md` |
 | `docs/plan/spec-NN-name.md` | o contrato do passo | escrita na fase `document` |
+| `docs/plan/inbox.md` e `handoff.md` | decisões a transcrever e onde a conversa parou | só o atual ([handoff.md](handoff.md)) |
 | `docs/reports/step-NN/` | a evidência de cada parada | sem limite; é aqui que mora o histórico |
 
 O limite existe porque toda sessão nova lê o `CLAUDE.md` e o estado inteiros. O detalhe vai para os relatórios.
@@ -31,6 +32,7 @@ Combine com a pessoa:
 - o prefixo das decisões (ex.: `D-1`);
 - o que é **erro grave** neste projeto;
 - a régua: contra o que se mede se um passo passou ([gate.md](gate.md));
+- uma lista curta de vocabulário: uma palavra para cada coisa, sempre a mesma;
 - a matriz do CI e o que fica **congelado** até quando.
 
 **Pare.** Commit só depois do "validado".
@@ -45,12 +47,15 @@ Texto pode ser esquecido no meio de uma sessão longa. As travas não. Proponha 
 ```json
 {
   "permissions": {
-    "ask": ["Bash(git commit *)", "Bash(git push *)"]
+    "ask": [
+      "Bash(git commit *)", "Bash(git push *)",
+      "PowerShell(git commit *)", "PowerShell(git push *)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
@@ -64,9 +69,11 @@ Texto pode ser esquecido no meio de uma sessão longa. As travas não. Proponha 
 }
 ```
 
+- As duas linhas de cada são de propósito: no Windows, o Claude Code usa o PowerShell por padrão, e uma regra só de `Bash` não vale para ele.
 - O `ask` faz o Claude Code perguntar antes de cada commit e de cada push, também no modo automático.
 - O hook recusa push forçado, `--no-verify`, coautoria e as formas que o `ask` não reconhece (`git -C pasta push`). Com `--ascii` no fim dos `args`, recusa também mensagem de commit com acento.
 - **O que isso não pega:** um comando escondido em `sh -c "…"`, dentro de um script ou por outro programa. É uma trava contra esquecimento, não contra má-fé. Para garantia, use a proteção de branch do GitHub.
 
-3. Teste as travas numa sessão nova: peça um `git push --force --dry-run`. Ele tem de ser recusado.
-4. Use o modelo [ci.yml](../templates/ci.yml), com `fail-fast: false`: assim um sistema que falha não cancela o outro e não esconde um segundo defeito.
+3. Teste as travas numa sessão nova: peça um `git push --force --dry-run`. Ele tem de ser recusado. No Windows, teste no Bash e no PowerShell.
+4. Ponha `* text=auto eol=lf` no `.gitattributes`: o fim de linha do Windows muda o hash dos arquivos.
+5. Use o modelo [ci.yml](../templates/ci.yml), com `fail-fast: false`: assim um sistema que falha não cancela o outro e não esconde um segundo defeito.

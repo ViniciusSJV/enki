@@ -23,7 +23,9 @@ Separe sempre: o que **você** executou, o que leu e o que só a sessão afirma.
 
 - A recomendação: validar, validar com ajustes ou não validar. Quem valida é a pessoa.
 - **Para conferir no editor:** `arquivo:linha`, o que deve aparecer, o que significa se bater. Curto: só o que precisa de olho humano.
-- As decisões, uma por vez.
+- As decisões, uma por vez, cada uma na caixa assim que a pessoa decidir.
 - Os ajustes pedidos, separando os de documento dos de código. Ajuste de código refaz o portão.
+
+Atualize a passagem ([handoff.md](handoff.md)) antes de encerrar.
 
 O prompt da próxima sessão só quando a pessoa pedir, pelo [modelo](../templates/session-prompt.md). Antes de escrever, confira a caixa: a sessão nova não sabe o que foi decidido na conversa.

@@ -2,6 +2,8 @@
 
 O fechamento é uma parada própria, em duas partes.
 
+**No tamanho leve,** não há 3a nem 3b: a linha de base não muda. Preencha o critério de pronto, atualize o `status.md` no mesmo commit da parada e vá para "Depois do validado". Se a linha de base precisar mudar, o passo não era leve.
+
 ## 3a: até antes de regravar a linha de base
 
 1. Transcreva as decisões que ainda estão na caixa.
