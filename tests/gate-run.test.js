@@ -71,6 +71,13 @@ for (const extra of [{ measure: 'node measure.js && node -e "" > nada.gen && nod
 }
 doCode('x * 2'); fs.mkdirSync(at('tools')); fs.writeFileSync(at('tools/m.js'), "process.chdir('..');require('../measure.js')");
 set({ cases: ['cases.json'], measure: 'cd tools && node m.js' }); is('medidor que o portao nao enxerga: avisa', [], 0, 1, 'AVISO  nao achei o medidor'); set(); is('volta sem aviso', [], 0, 1, 'APROVADO');
+// Revisor da Parada 3: a previsao e contra a base gravada, e gravar pede as mesmas opcoes.
+doCode('x > 1 ? null : x * 2'); w('p4.json', { c: 'nao_sei' }); is('previsao so da segunda parada reprova', ['--forecast', 'p4.json'], 1, 1, 'b: certa -> nao_sei, fora da previsao');
+w('p5.json', { b: 'nao_sei', c: 'nao_sei' }); is('somada com a da primeira passa', ['--forecast', 'p5.json'], 0, 0, 'APROVADO');
+doCode('x === 2 ? 5 : x * 2'); is('erro conhecido', ['--forecast', 'p3.json', '--known-error', 'b'], 0, 1); const velha = fs.readFileSync(at('base.json'), 'utf8');
+is('gravar sem repetir --known-error', ['--forecast', 'p3.json', '--record', '--approved-by', 'J'], 1, 0); check('nao gravou', fs.readFileSync(at('base.json'), 'utf8') === velha);
+is('gravar repetindo', ['--forecast', 'p3.json', '--known-error', 'b', '--record', '--approved-by', 'J'], 0, 0); is('a base nova ja o conhece', [], 0, 0, 'APROVADO');
+doCode('x * 2'); w('p6.json', { b: 'certa' }); is('volta ao codigo bom', ['--forecast', 'p6.json'], 0, 1, 'APROVADO');
 fs.rmSync(at('base.json')); is('base sumida nao e aprovado', [], 3, 0, 'SO MEDICAO');
 fs.rmSync(d, { recursive: true, force: true });
 console.log(`${n} casos, ${bad} falhas`); process.exitCode = bad ? 1 : 0;

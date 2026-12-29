@@ -76,6 +76,6 @@ Proponha junto as ferramentas, abaixo. **Pare.** Instale-as e faça o commit só
 6. Ponha `* text=auto eol=lf` no `.gitattributes`: o fim de linha do Windows muda o hash dos arquivos.
 7. Use o modelo [ci.yml](../templates/ci.yml), com `fail-fast: false`: um sistema que falha não cancela o outro nem esconde um segundo defeito.
 
-**O que a trava faz:** pergunta à pessoa antes de cada commit e push. Recusa push forçado, `--no-verify`, coautoria, o que joga fora trabalho sem commit, apagar o projeto e gravar chave secreta.
+**O que a trava faz:** pergunta à pessoa antes de cada commit e push. Recusa push forçado, `--no-verify`, coautoria, jogar fora de uma vez o trabalho sem commit (`reset --hard`, `restore .`, `checkout .`, `clean -f`, `stash drop`; um arquivo só, ou `checkout -f`, passa), apagar o projeto, gravar chave secreta, mandar credencial pela rede com pipe (`cat .env | curl`) e baixar e executar direto.
 
 **O que ela não é:** barreira de segurança. Ela lê o texto do comando e evita acidente. Não vê o que roda dentro de `sh -c "…"` ou de um script, e formas raras passam. `git merge`, `revert`, `cherry-pick`, `rebase` e `gh pr merge` passam sem pergunta. Sessão aberta numa pasta acima do projeto não tem trava. Para garantia, use a proteção de branch do GitHub.

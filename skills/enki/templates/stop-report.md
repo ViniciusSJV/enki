@@ -30,7 +30,7 @@ Legenda: **[verificado]** li ou executei nesta sessão; **[leitura]** interpreta
 ## 5. Testes
 - Comando e código de saída: <…>. Passam / falham / ignorados / avisos: <…>.
 - Com a regra desligada falham: <quantos e quais>.
-- Testes antigos que mudaram de expectativa: <nenhum | lista, para aprovação>.
+- Testes antigos que mudaram de expectativa: <nenhum | lista, com quem aprovou e quando>.
 - Resposta inteira, antes e depois: <projeto real e fabricado; diferenças e explicação | não altera regra>.
 
 ## 6. Achados fora da spec

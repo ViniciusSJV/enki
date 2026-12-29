@@ -38,7 +38,7 @@ O medidor é um programa do projeto. Ele grava a categoria de cada caso: `{ "PL-
 node tools/enki/gate-run.js --forecast forecast.json
 ```
 
-A previsão tem só o que muda: `{ "PL-002": "certa" }`; caso que sai é previsto como `"ausente"`.
+A previsão tem só o que muda: `{ "PL-002": "certa" }`; caso que sai é previsto como `"ausente"`. Ela é contra a linha de base **gravada**, que só muda no fechamento: da segunda parada em diante, inclua também o que as paradas anteriores do passo já mudaram.
 
 | Saída | O que é |
 |---|---|

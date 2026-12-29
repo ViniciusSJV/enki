@@ -4,7 +4,7 @@ Quem avalia não pode ser a sessão que implementou. Pode ser outra conversa, ou
 
 ## O que pedir
 
-Diga à pessoa quais arquivos trazer, e só esses: o relatório, o diff e a spec, se mudou. Sem o diff, diga que avaliou só o relatório.
+Diga à pessoa quais arquivos trazer, e só esses: o relatório, a previsão, o diff, a comparação da resposta inteira, se houve, e a spec, se mudou. Sem o diff, diga que avaliou só o relatório.
 
 ## Primeiro, tente quebrar
 

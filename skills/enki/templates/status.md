@@ -9,7 +9,7 @@
 ## Em andamento
 | Parada | O quê | Estado |
 |---|---|---|
-| P1 | | validada, commit `…` |
+| P1 | | validada; o hash entra no próximo commit |
 
 ## Fechados
 | Passo | Data | Commit e CI | Relatórios |

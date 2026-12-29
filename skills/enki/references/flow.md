@@ -12,8 +12,9 @@ flowchart TD
   P --> C[Mudar o código e testar]
   C --> Q[Comparar a resposta inteira, antes e depois]
   Q --> R{Revisor separado, com a comparação}
-  R -- correção grande ou de regra --> C
-  R -- nada, ou correção pequena com teste --> G{Portão, uma vez}
+  R -- correção grande --> C
+  R -- correção pequena de regra, com teste --> Q2[Comparar de novo] --> G{Portão, uma vez}
+  R -- nada, ou outra correção pequena com teste --> G
   G -- reprova ou erro grave --> X[Parar e relatar] --> D
   G -- aprova --> V{Validado?}
   V -- ajustes --> C

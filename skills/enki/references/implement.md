@@ -12,7 +12,7 @@ Uma sessão nova por passo. Uma parada por vez.
 
 ## 2. Prever antes de rodar
 
-Escreva a previsão antes de compilar ou rodar a mudança: "nenhuma resposta muda", ou a lista dos casos que mudam, de qual categoria para qual.
+Escreva a previsão antes de compilar ou rodar a mudança: "nenhuma resposta muda", ou a lista dos casos que mudam, de qual categoria para qual. No arquivo do portão, some o que as paradas anteriores do passo já mudaram ([gate.md](gate.md)).
 
 Grave junto do relatório, um arquivo por parada, e ponha nele o hash: `node tools/enki/gate.js --hash forecast.json`, com o caminho do seu arquivo. Sem `tools/enki/` no projeto, use o script da pasta desta skill. **Depois do resultado, a previsão não se edita.** Se errou, o erro vai ao relatório com a explicação. É isso que separa entender a mudança de ajustar a história ao resultado.
 

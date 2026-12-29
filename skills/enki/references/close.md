@@ -17,7 +17,7 @@ O fechamento é uma parada própria, em duas partes.
 
 ## 3b: depois do "pode gravar"
 
-1. Grave a linha de base com a mesma previsão da 3a (primeira base: sem `--forecast`). O portão usa a medida já aprovada, sem medir de novo; se ele medir, algo mudou: pare e mostre.
+1. Grave a linha de base com a mesma previsão e as mesmas opções da 3a, inclusive `--known-error` (primeira base: sem `--forecast`). O portão usa a medida já aprovada, sem medir de novo; se ele medir, algo mudou: pare e mostre.
 
 ```
 node tools/enki/gate-run.js --forecast forecast.json --record --approved-by "Nome, 2026-01-31"
@@ -39,13 +39,13 @@ node tools/enki/gate-run.js
 2. Confira o CI:
 
 ```
-node tools/enki/ci-green.js --repo dono/nome --sha <commit> --jobs ubuntu-latest,windows-latest --wait 15
+node tools/enki/ci-green.js --repo dono/nome --sha "$(git rev-parse HEAD)" --jobs ubuntu-latest,windows-latest --wait 15
 ```
 
 | Saída | O que é | O que fazer |
 |---|---|---|
 | 0 | todos os jobs `completed`/`success` | registrar o run e fechar o passo |
-| 1 | algum job falhou ou foi cancelado | o passo **não** está fechado; peça o log, corrija numa parada própria |
+| 1 | algum job falhou ou foi cancelado, ou um job pedido em `--jobs` foi pulado ou não existe | o passo **não** está fechado; peça o log, corrija numa parada própria |
 | 2 | sem run, rodando ou à espera de aprovação | não é verde; diga o que falta |
 
 - O CI roda na ponta do push. Se foram três commits, diga que os do meio não têm run próprio.

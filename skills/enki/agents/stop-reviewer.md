@@ -1,6 +1,6 @@
 ---
 name: stop-reviewer
-description: Tenta quebrar a mudança de uma parada antes da validação humana, sem ter participado dela. Use quando o relatório de uma parada estiver escrito e antes de pedir o "validado".
+description: Tenta quebrar a mudança de uma parada antes da validação humana, sem ter participado dela. Use depois dos testes e da comparação, com o relatório escrito até ali, e antes do portão e de pedir o "validado".
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -25,7 +25,7 @@ A resposta certa vem de **executar o caso de verdade**, não do que você acha. 
 ## 2. Confira
 
 1. **Escopo:** o diff faz tudo o que a spec manda nesta parada, e nada além?
-2. **Previsão:** o hash do arquivo é o do relatório? O que mudou está todo nela?
+2. **Previsão:** o hash do arquivo é o do relatório? O que mudou está todo nela? Veja pela comparação, se houver; o portão, que roda depois de você, confere o resto.
 3. **Testes:** rode-os. Desligue a mudança na cópia e rode de novo: os testes novos dela têm de falhar.
 4. **Citações:** abra pelo menos dez `ARQUIVO:linha` do relatório, ou todas se forem menos.
 5. **Contas:** refaça os totais.
