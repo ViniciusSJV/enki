@@ -1,0 +1,33 @@
+// Testa os tres scripts da skill. Uso: node tests/scripts.test.js
+'use strict';
+process.chdir(require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'enki-')));
+const {spawnSync,spawn}=require('child_process'),fs=require('fs'),http=require('http');
+const S=require('path').join(__dirname,'../skills/enki/scripts/');let bad=0,n=0;
+const ok=(name,c,x='')=>{n++;if(!c){bad++;console.log('FALHA',name,x)}};
+const hook=(c,...a)=>{const r=spawnSync('node',[S+'git-guard.js',...a],{input:JSON.stringify({tool_input:{command:c},cwd:process.cwd()}),encoding:'utf8'});return r.stdout.includes('"deny"')};
+fs.writeFileSync('msg.txt','x\n\nCo-Authored-By: a <a@b>');
+for(const c of ['git push --force','git push -f origin main','git push --force-with-lease','git push origin +main','cd x && git push -uf origin a','git -C x push','git -c a=b commit -m "x"','git commit --no-verify -m "x"','git commit -n -m "x"','git commit -anm "x"','git commit -m "x\n\nCo-Authored-By: C <c@d>"',"git commit -m \"$(cat <<'EOF'\noi\n\nCo-authored-by: x\nEOF\n)\"",'git commit -F msg.txt','/usr/bin/git push','x=$(git push --force)','(git push -f)','git add a\ngit push --force'])ok('deny '+c,hook(c));
+for(const c of ['git push','git push origin main','git push -u origin feat-f','git commit -m "sem git push --force aqui"','git status','git log --grep="push --force"','echo "git push --force"',"git commit -m \"$(cat <<'EOF'\nfala de git push --force\nEOF\n)\"",'git commit -m "ação"','ls','git commit -am "nota"','git commit --amend','grep -rn "git -C x push" .','git fetch --force'])ok('allow '+c,!hook(c));
+ok('ascii',hook('git commit -m "ação"','--ascii'));ok('ascii ok',!hook('git commit -m "acao"','--ascii'));
+ok('lixo',spawnSync('node',[S+'git-guard.js'],{input:'xx'}).status===2);
+const w=(f,o)=>fs.writeFileSync(f,JSON.stringify(o));
+const p=(...a)=>spawnSync('node',[S+'gate.js',...a],{encoding:'utf8'});const G=['--grave','errada','--certas','certa'];
+w('b.json',{a:'certa',b:'nao_sei',c:'certa'});w('n.json',{a:'certa',b:'certa',c:'certa'});w('p.json',{b:'certa'});
+ok('previsto',p('--base','b.json','--novo','n.json','--previsao','p.json',...G).status===0);
+ok('sem previsao',p('--base','b.json','--novo','n.json',...G).status===1);
+ok('nao ocorreu',p('--base','b.json','--novo','b.json','--previsao','p.json',...G).status===1);
+w('e.json',{a:'certa',b:'errada',c:'certa'});w('pe.json',{b:'errada'});
+fs.rmSync('g.json',{force:true});
+ok('grave previsto reprova',p('--base','b.json','--novo','e.json','--previsao','pe.json',...G,'--gravar-base','g.json','--aprovado-por','x').status===1&&!fs.existsSync('g.json'));
+ok('sem aprovador',p('--base','b.json','--novo','n.json','--previsao','p.json',...G,'--gravar-base','g.json').status===2&&!fs.existsSync('g.json'));
+ok('grava',p('--base','b.json','--novo','n.json','--previsao','p.json',...G,'--gravar-base','g.json','--aprovado-por','J').status===0&&fs.existsSync('g.json'));
+ok('contra a nova',p('--base','g.json','--novo','n.json',...G).status===0);
+w('s.json',{a:'certa',b:'certa'});ok('sumiu',p('--base','g.json','--novo','s.json',...G).status===1);w('ps.json',{c:'ausente'});ok('sumiu previsto',p('--base','g.json','--novo','s.json','--previsao','ps.json',...G).status===0);
+w('vz.json',{});ok('vazio',p('--novo','vz.json',...G).status===2);
+ok('conhecido',p('--novo','e.json',...G,'--erro-conhecido','b','--gravar-base','k.json','--aprovado-por','J').status===0);ok('conhecido persiste',p('--base','k.json','--novo','e.json',...G).status===0);
+ok('opcao errada',p('--nov','x').status===2);ok('hash',/^[0-9a-f]{64}/.test(p('--hash','p.json').stdout));
+const J=(name,conclusion,status='completed')=>({name,conclusion,status});
+const cases={verde:[['success','completed'],[J('test (ubuntu-latest)','success'),J('test (windows-latest)','success')],0],falha:[['failure','completed'],[J('test (ubuntu-latest)','failure'),J('test (windows-latest)','cancelled')],1],rodando:[[null,'in_progress'],[J('test (ubuntu-latest)','success'),J('test (windows-latest)',null,'in_progress')],2],espera:[['action_required','completed'],[],2],falta:[['success','completed'],[J('test (ubuntu-latest)','success')],1],pulado:[['success','completed'],[J('test (ubuntu-latest)','success'),J('test (windows-latest)','skipped')],1],semrun:[null,[],2]};
+let cur;const srv=http.createServer((q,r)=>{const c=cases[cur];r.end(JSON.stringify(q.url.includes('/jobs')?{jobs:c[1]}:{workflow_runs:c[0]?[{id:1,run_number:1,name:'CI',conclusion:c[0][0],status:c[0][1]}]:[]}))}).listen(0,async()=>{const api='http://127.0.0.1:'+srv.address().port;
+for(cur of Object.keys(cases)){const code=await new Promise(d=>spawn('node',[S+'ci-green.js','--repo','a/b','--sha','a'.repeat(40),'--jobs','ubuntu-latest,windows-latest','--api',api]).on('close',d));ok('ci '+cur,code===cases[cur][2],code)}
+srv.close();console.log(n+' casos, '+bad+' falhas');process.exitCode=bad?1:0});

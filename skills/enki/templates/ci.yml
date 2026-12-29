@@ -1,0 +1,18 @@
+# Troque o preparo e os comandos pelos do projeto.
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false # um sistema que falha nao cancela o outro
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      # preparo da linguagem aqui
+      - run: echo "troque pelos testes do projeto" && exit 1
+      # portao com os casos que nao dependem de dado privado aqui

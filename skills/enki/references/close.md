@@ -1,0 +1,47 @@
+# Fechar um passo
+
+O fechamento é uma parada própria, em duas partes.
+
+## 3a: até antes de regravar a linha de base
+
+1. Transcreva as decisões que ainda estão na caixa.
+2. Resolva o que as paradas deixaram em "Para o fechamento". Nada pode sumir: cada item sai como feito, limite escrito ou "para acompanhar".
+3. Se isso mexer no código, mexa antes do portão.
+4. Escreva a previsão do fechamento, com hash.
+5. Rode os testes e o portão contra a linha de base atual, com a previsão.
+6. Monte a **linha de base candidata** e explique todas as diferenças contra a atual. Diferença sem explicação impede a gravação.
+
+**Pare.** Espere a pessoa dizer "pode gravar".
+
+## 3b: depois do "pode gravar"
+
+1. Grave a linha de base e rode o portão contra ela, sem previsão. Nenhuma mudança pode aparecer.
+2. Rode as verificações demoradas (tela, integração, desempenho), se o projeto tiver.
+3. Preencha a tabela do **critério de pronto** da spec: cada critério, a situação e a seção que comprova.
+4. Atualize a spec (estado, limites, o que mudou durante o passo), o `plan.md`, o `CLAUDE.md` e o `status.md`. No `CLAUDE.md`, **substitua** os números antigos, não acrescente. No estado, o passo vira uma linha com link.
+5. README público: pergunte antes. Se houver mais de um idioma, mudam juntos.
+6. Liste as pastas temporárias com o tamanho. Não apague ainda.
+
+**Pare.** Espere o "validado".
+
+## Depois do "validado"
+
+1. Commit. Push quando a pessoa pedir.
+2. Confira o CI:
+
+```
+node tools/enki/ci-green.js --repo dono/nome --sha <commit> --jobs ubuntu-latest,windows-latest --esperar 15
+```
+
+| Saída | O que é | O que fazer |
+|---|---|---|
+| 0 | todos os jobs `completed`/`success` | registrar o run e fechar o passo |
+| 1 | algum job falhou ou foi cancelado | o passo **não** está fechado; peça o log, corrija numa parada própria |
+| 2 | sem run, rodando ou à espera de aprovação | não é verde; diga o que falta |
+
+- O CI roda na ponta do push. Se foram três commits, diga que os do meio não têm run próprio.
+- Os avisos do compilador não aparecem na API. Se o critério inclui zero avisos, a pessoa olha o log.
+3. Com o CI verde, peça a confirmação para limpar as pastas temporárias. Antes de apagar, confira por hash que nada único está lá.
+4. O registro do run no relatório vai no próximo commit de documentos.
+
+O passo está fechado quando: critério de pronto cumprido, linha de base aprovada, CI verde, caixa vazia e estado apontando o próximo trabalho.
