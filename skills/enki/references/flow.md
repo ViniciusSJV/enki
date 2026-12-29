@@ -7,12 +7,15 @@ flowchart TD
   D --> S[Escrever a spec]
   S --> VS{Spec validada?}
   VS -- não --> S
-  VS -- sim --> P[Prever, com hash]
+  VS -- sim --> T[Verdade validada, se faltar]
+  T --> P[Prever, com hash]
   P --> C[Mudar o código e testar]
-  C --> G{Portão}
+  C --> Q[Comparar a resposta inteira, antes e depois]
+  Q --> R{Revisor separado, com a comparação}
+  R -- correção grande ou de regra --> C
+  R -- nada, ou correção pequena com teste --> G{Portão, uma vez}
   G -- reprova ou erro grave --> X[Parar e relatar] --> D
-  G -- aprova --> R[Revisor separado e relatório]
-  R --> V{Validado?}
+  G -- aprova --> V{Validado?}
   V -- ajustes --> C
   V -- sim --> K[Commit]
   K --> M{Mais paradas?}
@@ -20,7 +23,7 @@ flowchart TD
   M -- não --> F[3a: linha de base candidata]
   F --> W{Pode gravar?}
   W -- não --> C
-  W -- sim --> H[3b: gravar, medir de novo, documentos]
+  W -- sim --> H[3b: gravar, comparar de novo, documentos]
   H --> VF{Validado?}
   VF -- ajustes --> H
   VF -- sim --> U[Commit e push a pedido]

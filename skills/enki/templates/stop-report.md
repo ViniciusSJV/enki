@@ -21,6 +21,7 @@ Legenda: **[verificado]** li ou executei nesta sessão; **[leitura]** interpreta
 
 ## 4. Previsão e resultado
 - Previsão: <arquivo>, sha256 <…>, escrita às <hora>, antes de rodar.
+- Portão: saída <0 a 3>, medida <nova | reaproveitada>. Avisos: <nenhum | lista>.
 - Fora da previsão: <nada | lista>.
 
 | Caso | Antes | Depois | Por quê |
@@ -30,6 +31,7 @@ Legenda: **[verificado]** li ou executei nesta sessão; **[leitura]** interpreta
 - Comando e código de saída: <…>. Passam / falham / ignorados / avisos: <…>.
 - Com a regra desligada falham: <quantos e quais>.
 - Testes antigos que mudaram de expectativa: <nenhum | lista, para aprovação>.
+- Resposta inteira, antes e depois: <projeto real e fabricado; diferenças e explicação | não altera regra>.
 
 ## 6. Achados fora da spec
 <Registrados, não resolvidos.>
@@ -37,7 +39,14 @@ Legenda: **[verificado]** li ou executei nesta sessão; **[leitura]** interpreta
 ## 7. Limites e o que o método não pega
 
 ## 8. Revisão separada
-<O que o revisor achou, inclusive onde discorda. Ou: "não houve, porque…".>
+<Ou: "não houve, porque…".>
+
+| Caso que o revisor montou | Esperado | Obtido | Virou o teste |
+|---|---|---|---|
+
+- **Suposições que ele não conseguiu quebrar:** <quais, e como tentou>
+- **Onde ele discorda da sessão:** <…>
+- **Corrigido depois dele:** <o quê; ele leu de novo?>
 
 ## 9. Decisões que dependem de você
 ### Decisão 1. <título>

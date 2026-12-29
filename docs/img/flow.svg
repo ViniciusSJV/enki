@@ -33,16 +33,16 @@
 <text x="222" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Before running</text>
 <path d="M382 398H412" class="a"/>
 <rect x="418" y="370" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Change and test</text>
-<text x="578" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Also with the rule off</text>
+<text x="578" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Change, test, compare</text>
+<text x="578" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">The whole answer, before and after</text>
 <path d="M578 426V435H222V438" class="a"/>
 <rect x="62" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Pass the gate</text>
-<text x="222" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Serious error: stop</text>
+<text x="222" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Reviewer tries to break it</text>
+<text x="222" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">A finding becomes a test</text>
 <path d="M382 472H412" class="a"/>
 <rect x="418" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Reviewer and report</text>
-<text x="578" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">No commit yet</text>
+<text x="578" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Pass the gate, once</text>
+<text x="578" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Serious error: stop</text>
 <path d="M578 500V509H222V512" class="a"/>
 <rect x="62" y="518" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
 <text x="222" y="542" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Write &quot;validado&quot;</text>

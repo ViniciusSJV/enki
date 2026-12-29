@@ -1,0 +1,15 @@
+{
+  "asciiCommits": false,
+  "gate": {
+    "compile": "",
+    "measure": "node tools/measure.js",
+    "output": "out/measure.json",
+    "sources": ["src"],
+    "cases": ["tests/cases.json", "tools/measure.js"],
+    "originals": [],
+    "serious": ["errada"],
+    "right": ["certa"],
+    "baseline": "tools/baseline.json",
+    "report": "out/gate.md"
+  }
+}

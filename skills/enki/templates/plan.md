@@ -13,7 +13,7 @@ Nenhum passo começa sem spec validada e autorização.
 
 | Passo | Objetivo (uma frase) | Decisões | Depende de | Tamanho |
 |---|---|---|---|---|
-| 0. Preparação | backup, régua repetível e linha de base | | — | completo |
+| 0. Preparação | backup, régua repetível e, se já há código, linha de base | | — | completo |
 
 ## Depois
 <Ideias sem data. Ideia não é decisão.>

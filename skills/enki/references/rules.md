@@ -31,6 +31,20 @@ O método nasceu na reestruturação do [Librarian](https://github.com/ViniciusS
 | Passagem de sessão | a sessão nova não vê a conversa | prática do projeto |
 | Caixa de entrada de decisões | decisões tomadas em conversas se perderam | prática do projeto |
 
+## Quem pegou os erros
+
+Estudo de 29/12/2026 sobre os passos 5a a 5i do Librarian: 29 erros no código, por quem pegou **primeiro**.
+
+| Quem pegou | Erros |
+|---|---:|
+| revisão de quem não escreveu o código | 10 |
+| testes (antigos 3, novos 3, projeto fabricado 4) | 10 |
+| comparação da resposta inteira, antes e depois, em projeto real | 8 |
+| checagem de sintaxe | 1 |
+| portão, CI, baterias de tela, amostra validada | 0 |
+
+**Limites:** um projeto, uma pessoa, um método. O portão roda por último, quando quase tudo já foi pego: zero não prova que ele é inútil. A lista só tem erro que alguém achou.
+
 ## Ajustes desta skill em relação ao original
 
 Estes não existem no Librarian. São correções propostas para problemas vistos nele:
@@ -44,4 +58,4 @@ Estes não existem no Librarian. São correções propostas para problemas visto
 | `fail-fast: false` no CI | um sistema que falha cancela o outro |
 | Parte do portão no CI | o CI roda só os testes |
 | Passagem com um bloco só | a do original empilhou dezenas de blocos "histórico" |
-| Travas no Claude Code para commit e push | a regra existia só como texto |
+| Trava no Claude Code para commit e push | a regra existia só como texto |

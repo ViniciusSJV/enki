@@ -1,3 +1,5 @@
+<Troque os caminhos pelos do projeto, se forem outros.>
+
 Sessão nova: passo NN, Parada N, <nome>.
 
 Leia só o `CLAUDE.md`, o `docs/plan/status.md` e a `docs/plan/spec-NN-name.md`. Outro documento, só na seção que a spec citar.

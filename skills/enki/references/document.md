@@ -29,7 +29,7 @@ Cada decisão tomada vai na hora para a caixa de entrada (`docs/plan/inbox.md`, 
 - número da medição sem relatório que o sustente;
 - citação `ARQUIVO:linha` que não bate mais.
 
-**Pare.** Commit só depois do "validado". A spec validada é o contrato do passo.
+**Pare.** Commit só depois do "validado". A spec validada é o contrato do passo. Se falta verdade para o portão medir, a fase seguinte é [truth](truth.md).
 
 ## Se faltar número para decidir
 

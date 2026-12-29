@@ -33,16 +33,16 @@
 <text x="222" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Antes de rodar</text>
 <path d="M382 398H412" class="a"/>
 <rect x="418" y="370" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Mudar e testar</text>
-<text x="578" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Também com a regra desligada</text>
+<text x="578" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Mudar, testar, comparar</text>
+<text x="578" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">A resposta inteira, antes e depois</text>
 <path d="M578 426V435H222V438" class="a"/>
 <rect x="62" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Passar no portão</text>
-<text x="222" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Erro grave: para tudo</text>
+<text x="222" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Revisor tenta quebrar</text>
+<text x="222" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Achado vira teste</text>
 <path d="M382 472H412" class="a"/>
 <rect x="418" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Revisor e relatório</text>
-<text x="578" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Sem commit ainda</text>
+<text x="578" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Passar no portão, uma vez</text>
+<text x="578" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Erro grave: para tudo</text>
 <path d="M578 500V509H222V512" class="a"/>
 <rect x="62" y="518" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
 <text x="222" y="542" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Escrever &quot;validado&quot;</text>

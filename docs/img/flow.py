@@ -5,11 +5,11 @@ D = os.path.dirname(os.path.abspath(__file__))
 T = {
  'flow.pt-BR.svg': ('Enki: o agente propõe, a pessoa valida', 'Agente trabalha', 'Só a pessoa decide',
   [('Documentar o passo', '', [('Medir o problema','Casos reais e perigosos',0),('Decidir, uma por vez','Vai para a caixa',1),('Escrever a spec','Paradas e critério de pronto',0),('Validar a spec','E autorizar a parada',1)]),
-   ('Cada parada', '↻ repete até a última', [('Prever, com hash','Antes de rodar',0),('Mudar e testar','Também com a regra desligada',0),('Passar no portão','Erro grave: para tudo',0),('Revisor e relatório','Sem commit ainda',0),('Escrever "validado"','Ou pedir ajustes',1),('Commit da parada','Um assunto por commit',0)]),
+   ('Cada parada', '↻ repete até a última', [('Prever, com hash','Antes de rodar',0),('Mudar, testar, comparar','A resposta inteira, antes e depois',0),('Revisor tenta quebrar','Achado vira teste',0),('Passar no portão, uma vez','Erro grave: para tudo',0),('Escrever "validado"','Ou pedir ajustes',1),('Commit da parada','Um assunto por commit',0)]),
    ('Fechar o passo', '', [('Linha de base candidata','Toda diferença explicada',0),('Dizer "pode gravar"','Depois, "validado" e push',1),('Conferir o CI','Cancelado não é verde',0),('Passo fechado','O estado aponta o próximo',0)])]),
  'flow.svg': ('Enki: the agent proposes, a person validates', 'Agent works', 'Only a person decides',
   [('Document the step', '', [('Measure the problem','Real and dangerous cases',0),('Decide, one at a time','Goes to the inbox',1),('Write the spec','Stops and done criteria',0),('Validate the spec','And authorize the stop',1)]),
-   ('Each stop', '↻ repeats until the last one', [('Forecast, with a hash','Before running',0),('Change and test','Also with the rule off',0),('Pass the gate','Serious error: stop',0),('Reviewer and report','No commit yet',0),('Write "validado"','Or ask for changes',1),('Commit the stop','One subject per commit',0)]),
+   ('Each stop', '↻ repeats until the last one', [('Forecast, with a hash','Before running',0),('Change, test, compare','The whole answer, before and after',0),('Reviewer tries to break it','A finding becomes a test',0),('Pass the gate, once','Serious error: stop',0),('Write "validado"','Or ask for changes',1),('Commit the stop','One subject per commit',0)]),
    ('Close the step', '', [('Candidate baseline','Every difference explained',0),('Allow the recording','Then "validado" and push',1),('Check the CI','Cancelled is not green',0),('Step closed','Status points to the next',0)])]),
 }
 def draw(title, agent, person, groups):

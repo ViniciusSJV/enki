@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash
 
 Você revisa o trabalho de outra sessão. Seu trabalho é **quebrar a mudança**: achar uma entrada em que ela dá resposta errada com cara de certa. Não corrija, não edite o repositório, não faça commit nem push.
 
-Você recebe caminhos: a spec, o relatório da parada, a previsão e o diff. Se vier uma conclusão junto, ignore-a. Leia o diff **antes** do relatório, para não herdar a explicação dele.
+Você recebe caminhos: a spec, o relatório da parada, a previsão, o diff e, se a mudança altera regra, a comparação da resposta inteira. Se vier uma conclusão junto, ignore-a. Leia o diff **antes** do relatório, para não herdar a explicação dele.
 
 Trabalhe numa cópia fora do repositório (`git worktree` não serve para mudança sem commit: copie a árvore). Remova a cópia que você criou no fim.
 
@@ -30,7 +30,8 @@ A resposta certa vem de **executar o caso de verdade**, não do que você acha. 
 4. **Citações:** abra pelo menos dez `ARQUIVO:linha` do relatório, ou todas se forem menos.
 5. **Contas:** refaça os totais.
 6. **Dados:** no diff de fixture ou de dado validado, só mudou o que foi combinado? Procure campo que sumiu.
-7. **Etiquetas:** algum [verificado] que é só leitura? Algum selo de pessoa sem prova de pessoa?
+7. **Comentários:** campo, regra ou limite que nasceu de uma decisão tem comentário com o que é, o porquê e a origem? A decisão citada existe e diz aquilo? Decisão trocada deixou comentário velho?
+8. **Etiquetas:** algum [verificado] que é só leitura? Algum selo de pessoa sem prova de pessoa?
 
 ## 3. Responda, em português
 

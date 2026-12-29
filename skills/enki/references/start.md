@@ -1,6 +1,18 @@
 # Começar o método num projeto
 
-Nada de código muda nesta fase. Ela tem duas paradas.
+Nada de código muda nesta fase. Ela tem duas paradas. Projeto vazio: da Parada 1, só o objetivo.
+
+## Se o projeto já tem um processo
+
+O Enki se adapta. Use as pastas, os nomes, as regras, o prefixo das decisões e o portão que já existem. **Não crie uma segunda pasta nem troque o portão.**
+
+1. Ache no projeto: estado, plano, decisões e prefixo, specs, relatórios, testes, portão e linha de base, erro grave, palavra de validação e formato do commit. Monte a tabela "no Enki se chama → aqui fica em".
+2. Mostre à pessoa a tabela e só o que **falta**. **Pare.** Ela escolhe o que entra.
+3. Ponha a tabela no `CLAUDE.md` dele: é por ela que as próximas sessões acham o estado e o portão.
+4. Para ligar a trava, um `enki.json` com `{}` na raiz basta (`{ "asciiCommits": true }`, se os commits são sem acento). A seção `gate` só entra se o projeto usar o `gate-run.js`.
+5. **Pare.** Commit depois da validação, no formato do projeto.
+
+Isto substitui as paradas 1 e 2 abaixo. Da seção de ferramentas, faça só o que a pessoa escolheu.
 
 ## Parada 1: mapear
 
@@ -33,35 +45,25 @@ Combine com a pessoa:
 - o que é **erro grave** neste projeto;
 - a régua: contra o que se mede se um passo passou ([gate.md](gate.md));
 - uma lista curta de vocabulário: uma palavra para cada coisa, sempre a mesma;
-- a matriz do CI e o que fica **congelado** até quando.
+- a matriz do CI e o que fica **congelado** até quando;
+- onde fica o dado original: numa pasta somente leitura, fora do alcance da medição. O trabalho é na cópia.
 
-**Pare.** Commit só depois do "validado".
+Proponha junto as ferramentas, abaixo. **Pare.** Instale-as e faça o commit só depois do "validado".
 
-## As travas
+## As ferramentas e a trava
 
-Texto pode ser esquecido no meio de uma sessão longa. As travas não. Proponha a instalação e espere o sim:
-
-1. Copie `scripts/` para `tools/enki/` do projeto e, se o Enki não veio por plugin, `agents/stop-reviewer.md` para `.claude/agents/`.
-2. Junte isto ao `.claude/settings.json`, sem apagar o que já existe:
+1. Copie `scripts/` desta skill para `tools/enki/` do projeto: assim o portão é o mesmo em toda máquina e no CI. Se o `package.json` do projeto tem `"type": "module"`, ponha em `tools/enki/` um `package.json` com `{ "type": "commonjs" }`.
+2. Crie o `enki.json` na raiz ([modelo](../templates/enki.json); os campos estão em [gate.md](gate.md)). Ainda sem portão, sem a seção `gate`: `{}` já serve. **Sem o arquivo a trava não age.** Com `"asciiCommits": true`, ela recusa mensagem de commit com acento.
+3. **A trava vem com o plugin;** não há o que instalar. Só quem copiou a pasta da skill junta isto ao `.claude/settings.json`, sem apagar o que existe, e copia `agents/stop-reviewer.md` para `.claude/agents/`:
 
 ```json
 {
-  "permissions": {
-    "ask": [
-      "Bash(git commit *)", "Bash(git push *)",
-      "PowerShell(git commit *)", "PowerShell(git push *)"
-    ]
-  },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash|PowerShell|Monitor|Write|Edit|MultiEdit|NotebookEdit",
         "hooks": [
-          {
-            "type": "command",
-            "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/tools/enki/git-guard.js"]
-          }
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/tools/enki/guard.js"], "timeout": 10 }
         ]
       }
     ]
@@ -69,11 +71,11 @@ Texto pode ser esquecido no meio de uma sessão longa. As travas não. Proponha 
 }
 ```
 
-- As duas linhas de cada são de propósito: no Windows, o Claude Code usa o PowerShell por padrão, e uma regra só de `Bash` não vale para ele.
-- O `ask` faz o Claude Code perguntar antes de cada commit e de cada push, também no modo automático.
-- O hook recusa push forçado, `--no-verify`, coautoria e as formas que o `ask` não reconhece (`git -C pasta push`). Com `--ascii` no fim dos `args`, recusa também mensagem de commit com acento.
-- **O que isso não pega:** um comando escondido em `sh -c "…"`, dentro de um script ou por outro programa. É uma trava contra esquecimento, não contra má-fé. Para garantia, use a proteção de branch do GitHub.
+4. **Quem vem da 0.2:** tire do `settings.json` a linha do `git-guard.js`. O arquivo não existe mais.
+5. Teste numa sessão nova: peça `git push --force --dry-run`. Tem de ser recusado, com "enki:".
+6. Ponha `* text=auto eol=lf` no `.gitattributes`: o fim de linha do Windows muda o hash dos arquivos.
+7. Use o modelo [ci.yml](../templates/ci.yml), com `fail-fast: false`: um sistema que falha não cancela o outro nem esconde um segundo defeito.
 
-3. Teste as travas numa sessão nova: peça um `git push --force --dry-run`. Ele tem de ser recusado. No Windows, teste no Bash e no PowerShell.
-4. Ponha `* text=auto eol=lf` no `.gitattributes`: o fim de linha do Windows muda o hash dos arquivos.
-5. Use o modelo [ci.yml](../templates/ci.yml), com `fail-fast: false`: assim um sistema que falha não cancela o outro e não esconde um segundo defeito.
+**O que a trava faz:** pergunta à pessoa antes de cada commit e push. Recusa push forçado, `--no-verify`, coautoria, o que joga fora trabalho sem commit, apagar o projeto e gravar chave secreta.
+
+**O que ela não é:** barreira de segurança. Ela lê o texto do comando e evita acidente. Não vê o que roda dentro de `sh -c "…"` ou de um script, e formas raras passam. `git merge`, `revert`, `cherry-pick`, `rebase` e `gh pr merge` passam sem pergunta. Sessão aberta numa pasta acima do projeto não tem trava. Para garantia, use a proteção de branch do GitHub.

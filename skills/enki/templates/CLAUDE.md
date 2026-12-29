@@ -10,6 +10,7 @@
 - O portão decide se um passo passa. Erro grave aqui é: <…>.
 - A verdade validada (`<pasta>`) só muda em passo próprio.
 - Afirmação sobre o código leva `ARQUIVO:linha` e diz se foi verificada.
+- Campo, regra ou limite que nasceu de uma decisão leva no código um comentário curto, em <idioma>: o que é, o porquê e a origem (`<Step 3 (D-49): ...>`). Decisão trocada, comentário trocado no mesmo commit.
 - Commits em <idioma>, <com ou sem acentos>, sem coautoria.
 - Um passo só fecha com o CI verde em <sistemas>.
 
@@ -22,8 +23,10 @@ Só o de hoje. O resultado de rodadas antigas fica nos relatórios.
 | Para quê | Comando | Último resultado |
 |---|---|---|
 | Testes | | |
-| Portão | | |
+| Portão | `node tools/enki/gate-run.js` (na parada, com `--forecast <previsão>`) | |
 | CI depois do push | `node tools/enki/ci-green.js --repo … --sha … --jobs …` | |
+
+<Se o projeto já tinha um processo: a tabela "no Enki se chama → aqui fica em".>
 
 ## Congelado
 <…>

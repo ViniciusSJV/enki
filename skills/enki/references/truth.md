@@ -1,33 +1,39 @@
 # Construir a verdade validada
 
-A régua do portão vale o que vale a verdade dela. Esta fase cria ou amplia essa verdade. É uma sessão própria: quem escreve a regra não valida a verdade no mesmo passo.
+A régua do portão vale o que vale a verdade dela. Esta fase cria ou amplia essa verdade. É uma sessão própria: quem escreve a regra não valida a verdade na mesma sessão. No projeto novo, vem depois da spec e antes da primeira parada, com `answer` e `tool` vazios.
 
 ## 1. Sortear
 
-- Sorteio com semente escrita no relatório, pela posição ou id do caso, para dar o mesmo resultado de novo.
+- Junte os casos num JSON: `[{"id": "C-1", "stratum": "raro", "where": "a.py:10", "answer": "x", "tool": "y", "must": true}]`. `answer` é a resposta do sistema; `tool`, a da ferramenta externa; `must`, opcional, obriga a abrir o fonte.
+- Sorteie com semente, para dar o mesmo lote de novo:
+
+```
+node tools/enki/sample.js --pool pool.json --seed step-03 --quota "raro=5,comum=10" --out batch-1.md
+```
+
 - Por estratos: os casos raros e os perigosos entram de propósito.
 - Só os casos que mudaram não bastam; eles escondem o erro antigo.
 - Tamanho combinado com a pessoa. Prefira pouco e bem conferido.
 
 ## 2. Preparar os lotes
 
-Uma parada por lote, em `docs/reports/step-NN/batch-N.md`. Cada caso leva: id, `arquivo:linha`, a resposta do sistema, o que a ferramenta externa diz, a proposta do agente com o motivo, e **duas colunas que só a pessoa preenche**:
+Uma parada por lote, em `docs/reports/step-NN/batch-N.md`. O `sample.js` monta a tabela, com **duas colunas que só a pessoa preenche**:
 
 | Verdade | Como conferiu |
 |---|---|
-| <o que está certo> | `fonte` (abriu o código ou o dado) ou `tabela` (leu só a ficha) |
+| <o que está certo> | `fonte` (abriu o código ou o dado, ou refez a conta à mão) ou `tabela` (leu só a ficha) |
 
 **`fonte` é obrigatório** quando:
 - o sistema e a ferramenta externa discordam;
 - a ferramenta não dá resposta;
-- o caso é de um estrato perigoso.
+- o caso é de um estrato perigoso (`must`);
+- os dois agentes discordam (abaixo).
 
-Esses vêm primeiro no lote. O agente nunca preenche as duas colunas.
+**Antes da pessoa, dois agentes.** O primeiro escreve abaixo da tabela, em lista, a verdade que propõe para cada id e o motivo. O segundo, noutra sessão ou subagente, só leitura, responde sem ver a proposta. Onde discordam, os dois voltam ao fonte, e a coluna "Fonte obrigatoria" passa a `sim`. Mostre as duas respostas à pessoa. Nenhuma conta como selo dela. Sem segundo agente, diga que não houve.
 
 ## 3. Conferir o lote
 
-- Toda linha tem as duas colunas, e nenhuma obrigatória está como `tabela`?
-- Segunda opinião: outra sessão, só leitura, sem ver a primeira. Onde discordar, volta ao fonte. A opinião dela não conta como selo de pessoa.
+- `node tools/enki/sample.js --check batch-1.md` acusa coluna vazia e caso obrigatório conferido só na tabela.
 - Erro grave achado aqui é parada obrigatória: corrigir num passo próprio ou aceitar como erro conhecido, por escrito, **antes** de gravar a linha de base.
 
 ## 4. Gravar
