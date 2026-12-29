@@ -8,22 +8,47 @@
 
 Enki is a Claude Code skill that runs a project through specs, steps and stops, with human validation, a regression gate, and a green CI to close.
 
+## Inspiration
+
+In Neal Stephenson's *Snow Crash*, the *me* are the rules that programmed Sumerian society. Enki could write new *me*, and he was the one who made people think for themselves. That is the idea here: the rules drive the work, but a person decides.
+
+The method was born in practice, in [Librarian](https://github.com/ViniciusSJV/librarian), a project from the same universe. The origin of each rule is in [rules.md](skills/enki/references/rules.md).
+
+## Purpose
+
+Make the agent work in stages and stop for a person to validate, instead of changing everything at once.
+
+Enki is a **skill**: a folder of instructions that Claude Code reads and follows. It is not an autonomous agent, nor a program that runs by itself. Think of Claude Code as the builder and Enki as the site manual: what order to work in, when to stop, and what the owner of the house must approve.
+
+The folder brings:
+
+- **instructions:** the phases and the rules;
+- **templates:** spec, report, plan and decisions, ready to fill in;
+- **three scripts:** the gate, the CI check and the Git guard;
+- **a reviewer subagent:** checks the stop without having taken part in it.
+
+## Problem
+
+An agent writes code faster than a person can check it. Without stops:
+
+- it changes something nobody asked for, and nobody notices;
+- it says "done, tested", and it is not;
+- the session ends, and the next one does not know what was decided or why;
+- the mistake shows up ten commits later.
+
+Enki answers with:
+
+- **spec before code,** with what does not change and the dangerous cases;
+- **forecast before the result,** with a hash, so the story is not adjusted afterwards;
+- **one stop per commit,** and no commit without your "validado" ("validated");
+- **recorded decisions,** with the rejected options and the reason;
+- **everything in the repository,** so any new session picks up where the last one stopped.
+
+It suits changes where a mistake is expensive or slow to show. It does not replace tests or review.
+
+## How it works
+
 ![The Enki flow](docs/img/flow.png)
-
-## What it is
-
-Enki is a way of working packaged as a skill. It turns "ask the agent and hope" into a process with a beginning, a middle and an end: measure, decide, write the spec, forecast, change, check and close. The agent does the heavy lifting; the decisions, the truth used to measure and the go-ahead belong to a person. Everything stays in the repository, so any new session picks up where the last one stopped.
-
-It suits changes where a mistake is expensive or slow to show. It is not an autonomous agent, nor a substitute for tests or review.
-
-## Why it exists
-
-An agent writes code faster than a person can check it. Without stops, the mistake shows up ten commits later, and nobody remembers why it was done.
-
-- **Spec before code,** with what does not change and the dangerous cases.
-- **Forecast before the result,** with a hash, so the story is not adjusted afterwards.
-- **One stop per commit,** and no commit without your "validado" ("validated").
-- **Recorded decisions,** with the rejected options and the reason.
 
 ## Install
 
@@ -133,12 +158,6 @@ The measuring tool is your project's: it writes a JSON with the category of each
 - The gate sees only what your yardstick measures.
 - Enki does not guarantee correct code. It makes clear what was checked, by whom, and what was left out.
 - The skill is written in Portuguese; file names and commands are in English.
-
-## The name
-
-In Neal Stephenson's *Snow Crash*, the *me* are the rules that programmed Sumerian society. Enki could write new *me*, and he was the one who made people think for themselves. That is the idea here: the rules drive the work, but a person decides.
-
-The method was born in practice, in [Librarian](https://github.com/ViniciusSJV/librarian). The origin of each rule is in [rules.md](skills/enki/references/rules.md).
 
 ## Develop
 

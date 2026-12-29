@@ -8,22 +8,47 @@
 
 Enki é uma skill para o Claude Code que conduz um projeto por specs, passos e paradas, com validação humana, um portão contra regressão e CI verde para fechar.
 
+## Inspiração
+
+Em *Snow Crash*, de Neal Stephenson, os *me* são as regras que programavam a sociedade suméria. Enki sabia escrever novos *me*, e foi ele quem fez as pessoas pensarem por conta própria. É a ideia daqui: as regras conduzem o trabalho, mas quem decide é a pessoa.
+
+O método nasceu na prática, no [Librarian](https://github.com/ViniciusSJV/librarian), um projeto do mesmo universo. A origem de cada regra está em [rules.md](skills/enki/references/rules.md).
+
+## Propósito
+
+Fazer o agente trabalhar em etapas e parar para uma pessoa validar, em vez de sair mudando tudo.
+
+Enki é uma **skill**: uma pasta de instruções que o Claude Code lê e segue. Não é um agente autônomo nem um programa que roda sozinho. Pense no Claude Code como o pedreiro e no Enki como o manual da obra: em que ordem fazer, quando parar e o que o dono da casa precisa aprovar.
+
+A pasta traz:
+
+- **instruções:** as fases e as regras;
+- **modelos:** spec, relatório, plano e decisões, prontos para preencher;
+- **três scripts:** o portão, a conferência do CI e a trava do Git;
+- **um subagente revisor:** confere a parada sem ter participado dela.
+
+## Problema
+
+Um agente escreve código mais rápido do que uma pessoa confere. Sem paradas:
+
+- ele muda algo que ninguém pediu, e ninguém percebe;
+- diz "pronto, testado", e não está;
+- a sessão acaba, e a próxima não sabe o que foi decidido nem por quê;
+- o erro aparece dez commits depois.
+
+O Enki responde com:
+
+- **spec antes do código,** com o que não muda e os casos perigosos;
+- **previsão antes do resultado,** com hash, para não ajustar a história depois;
+- **uma parada por commit,** e nenhum commit sem o seu "validado";
+- **decisões registradas,** com as opções recusadas e o motivo;
+- **tudo no repositório,** para qualquer sessão nova continuar de onde a outra parou.
+
+Serve para mudanças em que um erro custa caro ou demora a aparecer. Não substitui testes nem revisão.
+
+## Como funciona
+
 ![O fluxo do Enki](docs/img/flow.pt-BR.png)
-
-## O que é
-
-Enki é um método de trabalho empacotado como skill. Ele transforma "peça ao agente e torça" em um processo com começo, meio e fim: medir, decidir, escrever a spec, prever, mudar, conferir e fechar. O agente faz o trabalho pesado; as decisões, a verdade usada para medir e o "pode ir" são de uma pessoa. Tudo fica no repositório, então qualquer sessão nova retoma de onde a outra parou.
-
-Serve para mudanças em que um erro custa caro ou demora a aparecer. Não é um agente autônomo, nem um substituto para testes ou revisão.
-
-## Por que existe
-
-Um agente escreve código mais rápido do que uma pessoa confere. Sem paradas, o erro aparece dez commits depois, e ninguém lembra por que aquilo foi feito.
-
-- **Spec antes do código,** com o que não muda e os casos perigosos.
-- **Previsão antes do resultado,** com hash, para não ajustar a história depois.
-- **Uma parada por commit,** e nenhum commit sem o seu "validado".
-- **Decisões registradas,** com as opções recusadas e o motivo.
 
 ## Instalar
 
@@ -133,12 +158,6 @@ O medidor é do seu projeto: ele grava um JSON com a categoria de cada caso. O g
 - O portão só vê o que a sua régua mede.
 - O Enki não garante código certo. Ele deixa claro o que foi conferido, por quem, e o que ficou de fora.
 - A skill está em português; os nomes de arquivos e comandos, em inglês.
-
-## O nome
-
-Em *Snow Crash*, de Neal Stephenson, os *me* são as regras que programavam a sociedade suméria. Enki sabia escrever novos *me*, e foi ele quem fez as pessoas pensarem por conta própria. É a ideia daqui: as regras conduzem o trabalho, mas quem decide é a pessoa.
-
-O método nasceu na prática, no [Librarian](https://github.com/ViniciusSJV/librarian). A origem de cada regra está em [rules.md](skills/enki/references/rules.md).
 
 ## Desenvolver
 
