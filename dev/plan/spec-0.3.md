@@ -1,6 +1,6 @@
 # Enki 0.3: o que o estudo do Librarian mudou
 
-**Estado:** spec validada em 29/12/2026; Parada 1 validada. **Tamanho:** completo, em três paradas.
+**Estado:** fechada em 29/12/2026; as três paradas validadas e a 0.3.0 publicada no `main` (`2858cda`, CI run 9). O caminho pelo app continua não conferido. **Tamanho:** completo, em três paradas.
 
 ## Objetivo
 
@@ -27,10 +27,10 @@ O portão tomou 456 minutos. Parte disso foi medir de novo o mesmo código.
 | # | Mudança | Por quê | Estado |
 |---|---|---|---|
 | 1 | O revisor passa a tentar **quebrar** a mudança, e não só conferir o relatório | 10 dos 29 | usado na Parada 1; achou medida velha aprovada pelo portão |
-| 2 | Achado do revisor vira teste antes de virar correção | os testes foram o que mais pegou por minuto | a escrever |
-| 3 | Comparar a resposta inteira, em dado real e grande, em toda mudança de regra | 8 dos 29 | a escrever; o `gate.js` já compara caso a caso |
-| 4 | Um projeto fabricado, com a resposta tirada da execução | 4 dos 29 | a escrever |
-| 5 | Segunda opinião de outro agente sobre a verdade, antes da pessoa | 5 de 201 verdades propostas estavam erradas | a escrever |
+| 2 | Achado do revisor vira teste antes de virar correção | os testes foram o que mais pegou por minuto | escrito na Parada 2 |
+| 3 | Comparar a resposta inteira, em dado real e grande, em toda mudança de regra | 8 dos 29 | escrito na Parada 2; o `gate.js` já compara caso a caso |
+| 4 | Um projeto fabricado, com a resposta tirada da execução | 4 dos 29 | escrito na Parada 2 |
+| 5 | Segunda opinião de outro agente sobre a verdade, antes da pessoa | 5 de 201 verdades propostas estavam erradas | escrito na Parada 2 |
 | 6 | O portão roda uma vez por código: `gate-run.js` reaproveita a medida se o código, a régua e os dados forem os mesmos | 39 minutos em três rodadas iguais | feito e testado |
 | 7 | O pedido é conferido antes de medir | uma opção errada custou 13 minutos | feito e testado |
 | 8 | A régua (casos, configuração e portão) entra no hash | furo achado no portão do Librarian | feito e testado |

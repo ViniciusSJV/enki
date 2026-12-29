@@ -1,12 +1,12 @@
 # Enki 0.3, Parada 3: READMEs, site e versão
 
-**Estado:** validada pela pessoa em 29/12/2026.
-**Base:** `83a9859`, no branch `enki-0.3`. O `main` continua no `d70d755`.
+**Estado:** validada pela pessoa em 29/12/2026 e publicada no `main` (`2858cda`). Passo 0.3 fechado; veja "Fechamento".
+**Base:** `83a9859`, no branch `enki-0.3`. O `main` estava no `d70d755`.
 
 ## Resumo
 
 - **O revisor achou uma falha da Parada 2, já commitada:** nenhum texto dizia que a previsão é contra a linha de base gravada. Quem seguisse os textos teria a segunda parada de um passo reprovada à toa. Corrigido, com teste.
-- Faltam dois dos três critérios de pronto: a pessoa ver o site e o plugin instalar da versão publicada. O terceiro, CI verde, só vale depois do push.
+- Os três critérios de pronto foram cumpridos; a prova de cada um está em "Fechamento".
 - READMEs, site, desenho, `sample.js` e versão 0.3.0 estão prontos, e os quatro testes passam no Windows.
 
 ## CI da Parada 2
@@ -81,11 +81,20 @@ O mesmo revisor releu as correções: nada impede. Apontou que a lista do que a 
 
 ## O que ficou sem conferir
 
-- **Instalar da versão publicada:** só depois de publicar.
-- **O caminho pelo app:** ninguém clicou nele.
-- **A pergunta dupla da trava** (commit e push) numa sessão real: só testes.
+- **O caminho pelo app:** não conferido; ninguém clicou nele.
 - **O `flow.py`** não foi executado.
-- **Linux** com o que mudou nesta parada: só com o push.
+
+## Fechamento
+
+| Critério da spec | Situação |
+|---|---|
+| a pessoa viu o site na máquina dela | a pessoa validou a parada e a frase de abertura em 29/12/2026, depois de receber como abrir o site e o que olhar |
+| CI verde nos dois sistemas | run 9 (id 52475268152), no `main`, commit `2858cda`: `ubuntu-latest` e `windows-latest`, os dois `completed/success` |
+| o plugin instala da versão publicada | conferido pela pessoa em 29/12/2026: instalou a 0.3.0 pelo marketplace |
+
+**A pergunta dupla da trava, numa sessão real:** conferida pela pessoa em 29/12/2026. `git commit && git push` fez a pergunta citando os dois; com "não", nada rodou.
+
+**Publicação:** `d70d755` para `2858cda` por fast-forward, sem commit de merge. O site publicado mostra a frase nova nos dois idiomas.
 
 ## Decisões da pessoa
 
@@ -100,6 +109,7 @@ O título que aparece ao compartilhar o link (`og:title`) era igual ao da aba e 
 
 - A skill e as mensagens em inglês.
 - `gate.js` sair com 3 quando não há linha de base, como o `gate-run.js`.
+- Explicar no README o aviso do instalador ("A hook may approve or rewrite every call"): a trava só pergunta ou recusa.
 - A trava ver `curl -d @.env`, `git checkout -f` e `git switch --discard-changes`.
 - `sample.js` deixar de fora os casos já sorteados em lotes anteriores.
 
