@@ -27,7 +27,7 @@ function draw(o) {
   picked.sort((a, b) => must(b) - must(a));
   if (fs.existsSync(o.out)) throw new Error(`${o.out} ja existe; o lote preenchido nao se sobrescreve`);
   fs.writeFileSync(o.out, [`# Lote`, '', `Semente: \`${o.seed}\`. Cotas: \`${o.quota}\`. Casos: ${picked.length} de ${pool.length}.`, '',
-    'So a pessoa preenche as duas ultimas colunas. "Como conferiu" e `fonte` (abriu o codigo ou o dado) ou `tabela` (leu so esta linha).', '',
+    'So a pessoa preenche as duas ultimas colunas. "Como conferiu" e `fonte` (abriu o codigo ou o dado, ou refez a conta a mao) ou `tabela` (leu so esta linha).', '',
     '| Id | Estrato | Onde | Resposta | Ferramenta | Fonte obrigatoria | Verdade | Como conferiu |', '|---|---|---|---|---|---|---|---|',
     ...picked.map(p => `| ${[p.id, p.stratum, p.where, p.answer, p.tool].map(cell).join(' | ')} | ${must(p) ? 'sim' : 'nao'} |  |  |`)].join('\n') + '\n');
   console.log(`${picked.length} casos em ${o.out}, ${picked.filter(must).length} com fonte obrigatoria`);

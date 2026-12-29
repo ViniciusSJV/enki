@@ -2,6 +2,7 @@
 import os
 from html import escape
 D = os.path.dirname(os.path.abspath(__file__))
+ROW = 86  # de uma linha de caixas a outra; com menos de 80 a ponta da seta encosta na linha horizontal
 T = {
  'flow.pt-BR.svg': ('Enki: o agente propõe, a pessoa valida', 'Agente trabalha', 'Só a pessoa decide',
   [('Documentar o passo', '', [('Medir o problema','Casos reais e perigosos',0),('Decidir, uma por vez','Vai para a caixa',1),('Escrever a spec','Paradas e critério de pronto',0),('Validar a spec','E autorizar a parada',1)]),
@@ -21,15 +22,15 @@ def draw(title, agent, person, groups):
         o.append(f'<rect x="{x}" y="68" width="14" height="14" rx="3" fill="{c}" stroke="{s}"/>'); text(x+22, 80, l, 13, c='#55555e')
     prev = None
     for name, note, boxes in groups:
-        h = 44 + 74 * ((len(boxes)+1)//2)
+        h = 118 + ROW * ((len(boxes)+1)//2 - 1)
         o.append(f'<rect x="40" y="{y}" width="720" height="{h}" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>')
         text(400, y+26, name, 15, 600, a='middle')
         if note: text(742, y+26, note, 12, c='#55555e', a='end')
         for i, (t, sub, p) in enumerate(boxes):
-            x, by = (62, 418)[i % 2], y + 40 + 74*(i//2)
+            x, by = (62, 418)[i % 2], y + 40 + ROW*(i//2)
             if i % 2: o.append(f'<path d="M382 {by+28}H412" class="a"/>')
             elif prev:
-                mid = by - 9 if i else y - 12
+                mid = prev + 9 if i else y - 12
                 o.append(f'<path d="M578 {prev}V{mid}H222V{by-6}" class="a"/>')
             o.append(f'<rect x="{x}" y="{by}" width="320" height="56" rx="8" fill="{"#e9e5fd" if p else "#f0f0f2"}" stroke="{"#6d56d6" if p else "#8b8b94"}"/>')
             text(x+160, by+24, t, 15, 600, '#35208f' if p else '#26262b', 'middle'); text(x+160, by+43, sub, 12.5, c='#5a45bd' if p else '#55555e', a='middle')

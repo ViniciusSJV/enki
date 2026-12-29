@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 846" width="800" height="846" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img"><title>Enki: the agent proposes, a person validates</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 894" width="800" height="894" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img"><title>Enki: the agent proposes, a person validates</title>
 <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#6b6b75" stroke-width="1.6"/></marker></defs>
 <style>.a{fill:none;stroke:#6b6b75;stroke-width:1.4;marker-end:url(#m)}</style>
-<rect width="800" height="846" rx="14" fill="#fff"/>
+<rect width="800" height="894" rx="14" fill="#fff"/>
 <text x="40" y="48" font-size="22" font-weight="600" fill="#26262b" text-anchor="start">Enki: the agent proposes, a person validates</text>
 <rect x="40" y="68" width="14" height="14" rx="3" fill="#f0f0f2" stroke="#8b8b94"/>
 <text x="62" y="80" font-size="13" font-weight="400" fill="#55555e" text-anchor="start">Agent works</text>
 <rect x="230" y="68" width="14" height="14" rx="3" fill="#e9e5fd" stroke="#6d56d6"/>
 <text x="252" y="80" font-size="13" font-weight="400" fill="#55555e" text-anchor="start">Only a person decides</text>
-<rect x="40" y="112" width="720" height="192" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
+<rect x="40" y="112" width="720" height="204" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
 <text x="400" y="138" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Document the step</text>
 <rect x="62" y="152" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
 <text x="222" y="176" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Measure the problem</text>
@@ -16,57 +16,57 @@
 <rect x="418" y="152" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
 <text x="578" y="176" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Decide, one at a time</text>
 <text x="578" y="195" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">Goes to the inbox</text>
-<path d="M578 208V217H222V220" class="a"/>
-<rect x="62" y="226" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="250" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Write the spec</text>
-<text x="222" y="269" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Stops and done criteria</text>
-<path d="M382 254H412" class="a"/>
-<rect x="418" y="226" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
-<text x="578" y="250" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Validate the spec</text>
-<text x="578" y="269" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">And authorize the stop</text>
-<rect x="40" y="330" width="720" height="266" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
-<text x="400" y="356" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Each stop</text>
-<text x="742" y="356" font-size="12" font-weight="400" fill="#55555e" text-anchor="end">↻ repeats until the last one</text>
-<path d="M578 282V318H222V364" class="a"/>
-<rect x="62" y="370" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Forecast, with a hash</text>
-<text x="222" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Before running</text>
-<path d="M382 398H412" class="a"/>
-<rect x="418" y="370" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="394" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Change, test, compare</text>
-<text x="578" y="413" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">The whole answer, before and after</text>
-<path d="M578 426V435H222V438" class="a"/>
-<rect x="62" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Reviewer tries to break it</text>
-<text x="222" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">A finding becomes a test</text>
-<path d="M382 472H412" class="a"/>
-<rect x="418" y="444" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="468" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Pass the gate, once</text>
-<text x="578" y="487" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Serious error: stop</text>
-<path d="M578 500V509H222V512" class="a"/>
-<rect x="62" y="518" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
-<text x="222" y="542" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Write &quot;validado&quot;</text>
-<text x="222" y="561" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">Or ask for changes</text>
-<path d="M382 546H412" class="a"/>
-<rect x="418" y="518" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="542" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Commit the stop</text>
-<text x="578" y="561" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">One subject per commit</text>
-<rect x="40" y="622" width="720" height="192" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
-<text x="400" y="648" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Close the step</text>
-<path d="M578 574V610H222V656" class="a"/>
-<rect x="62" y="662" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="686" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Candidate baseline</text>
-<text x="222" y="705" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Every difference explained</text>
-<path d="M382 690H412" class="a"/>
-<rect x="418" y="662" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
-<text x="578" y="686" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Allow the recording</text>
-<text x="578" y="705" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">Then &quot;validado&quot; and push</text>
-<path d="M578 718V727H222V730" class="a"/>
-<rect x="62" y="736" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="222" y="760" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Check the CI</text>
-<text x="222" y="779" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Cancelled is not green</text>
-<path d="M382 764H412" class="a"/>
-<rect x="418" y="736" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
-<text x="578" y="760" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Step closed</text>
-<text x="578" y="779" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Status points to the next</text>
+<path d="M578 208V217H222V232" class="a"/>
+<rect x="62" y="238" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="222" y="262" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Write the spec</text>
+<text x="222" y="281" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Stops and done criteria</text>
+<path d="M382 266H412" class="a"/>
+<rect x="418" y="238" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
+<text x="578" y="262" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Validate the spec</text>
+<text x="578" y="281" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">And authorize the stop</text>
+<rect x="40" y="342" width="720" height="290" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
+<text x="400" y="368" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Each stop</text>
+<text x="742" y="368" font-size="12" font-weight="400" fill="#55555e" text-anchor="end">↻ repeats until the last one</text>
+<path d="M578 294V330H222V376" class="a"/>
+<rect x="62" y="382" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="222" y="406" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Forecast, with a hash</text>
+<text x="222" y="425" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Before running</text>
+<path d="M382 410H412" class="a"/>
+<rect x="418" y="382" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="578" y="406" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Change, test, compare</text>
+<text x="578" y="425" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">The whole answer, before and after</text>
+<path d="M578 438V447H222V462" class="a"/>
+<rect x="62" y="468" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="222" y="492" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Reviewer tries to break it</text>
+<text x="222" y="511" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">A finding becomes a test</text>
+<path d="M382 496H412" class="a"/>
+<rect x="418" y="468" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="578" y="492" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Pass the gate, once</text>
+<text x="578" y="511" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Serious error: stop</text>
+<path d="M578 524V533H222V548" class="a"/>
+<rect x="62" y="554" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
+<text x="222" y="578" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Write &quot;validado&quot;</text>
+<text x="222" y="597" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">Or ask for changes</text>
+<path d="M382 582H412" class="a"/>
+<rect x="418" y="554" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="578" y="578" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Commit the stop</text>
+<text x="578" y="597" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">One subject per commit</text>
+<rect x="40" y="658" width="720" height="204" rx="10" fill="none" stroke="#b9b9c2" stroke-dasharray="5 5"/>
+<text x="400" y="684" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Close the step</text>
+<path d="M578 610V646H222V692" class="a"/>
+<rect x="62" y="698" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="222" y="722" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Candidate baseline</text>
+<text x="222" y="741" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Every difference explained</text>
+<path d="M382 726H412" class="a"/>
+<rect x="418" y="698" width="320" height="56" rx="8" fill="#e9e5fd" stroke="#6d56d6"/>
+<text x="578" y="722" font-size="15" font-weight="600" fill="#35208f" text-anchor="middle">Allow the recording</text>
+<text x="578" y="741" font-size="12.5" font-weight="400" fill="#5a45bd" text-anchor="middle">Then &quot;validado&quot; and push</text>
+<path d="M578 754V763H222V778" class="a"/>
+<rect x="62" y="784" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="222" y="808" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Check the CI</text>
+<text x="222" y="827" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Cancelled is not green</text>
+<path d="M382 812H412" class="a"/>
+<rect x="418" y="784" width="320" height="56" rx="8" fill="#f0f0f2" stroke="#8b8b94"/>
+<text x="578" y="808" font-size="15" font-weight="600" fill="#26262b" text-anchor="middle">Step closed</text>
+<text x="578" y="827" font-size="12.5" font-weight="400" fill="#55555e" text-anchor="middle">Status points to the next</text>
 </svg>

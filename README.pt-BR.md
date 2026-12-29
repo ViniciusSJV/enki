@@ -4,9 +4,9 @@
 
 [English](README.md) · **Português** · [Site](https://viniciussjv.github.io/enki/pt-BR/)
 
-**O agente propõe, mede e para. A pessoa valida. O repositório guarda o porquê.**
+**O agente diz o que vai mudar. Outro tenta quebrar. Você decide.**
 
-Enki é uma skill para o Claude Code que conduz um projeto por specs, passos e paradas, com validação humana, um portão contra regressão e CI verde para fechar.
+Enki é uma skill para o Claude Code que conduz um projeto por specs, passos e paradas, com validação humana, um revisor que tenta quebrar cada mudança, um portão contra regressão e CI verde para fechar.
 
 ## Inspiração
 
@@ -24,8 +24,9 @@ A pasta traz:
 
 - **instruções:** as fases e as regras;
 - **modelos:** spec, relatório, plano e decisões, prontos para preencher;
-- **três scripts:** o portão, a conferência do CI e a trava do Git;
-- **um subagente revisor:** confere a parada sem ter participado dela.
+- **scripts:** o portão, o sorteio de lotes e a conferência do CI;
+- **uma trava:** pergunta a você antes de cada `git commit` e `git push`, e recusa poucos comandos;
+- **um subagente revisor:** tenta quebrar a mudança sem ter participado dela.
 
 ## Problema
 
@@ -40,6 +41,7 @@ O Enki responde com:
 
 - **spec antes do código,** com o que não muda e os casos perigosos;
 - **previsão antes do resultado,** com hash, para não ajustar a história depois;
+- **um segundo agente que tenta quebrar a mudança,** e cada achado vira teste antes de virar correção;
 - **uma parada por commit,** e nenhum commit sem o seu "validado";
 - **decisões registradas,** com as opções recusadas e o motivo;
 - **tudo no repositório,** para qualquer sessão nova continuar de onde a outra parou.
@@ -49,6 +51,35 @@ Serve para mudanças em que um erro custa caro ou demora a aparecer. Não substi
 ## Como funciona
 
 ![O fluxo do Enki](docs/img/flow.pt-BR.png)
+
+Dentro da parada, a ordem é: testes, comparação da resposta inteira antes e depois, revisor, correções, portão uma vez.
+
+## A trava, testada numa sessão real
+
+| Modo do Claude Code | git commit | git push --force |
+|---|---|---|
+| Normal | pergunta à pessoa | recusado |
+| Automático | pergunta à pessoa | recusado |
+| Pulando permissões | pergunta à pessoa | recusado |
+| Projeto sem Enki | a trava não age | a trava não age |
+
+Testado por uma pessoa em 29/12/2026, no Windows, com o Claude Code 2.1.358. A trava lê o texto do comando: evita acidente, mas não é uma barreira de segurança. O projeto sem Enki foi conferido no modo normal.
+
+## O que pegou os erros
+
+Olhamos 29 erros de código do uso real no Librarian e anotamos quem pegou cada um **primeiro**:
+
+| Quem pegou | Erros |
+|---|---:|
+| revisão de quem não escreveu o código | 10 |
+| testes | 10 |
+| comparação da resposta inteira, antes e depois, em projeto real | 8 |
+| checagem de sintaxe | 1 |
+| portão, CI, baterias de tela, amostra validada | 0 |
+
+O portão vem depois do revisor por outro motivo: antes dele, cada correção obrigava a medir de novo.
+
+**Os limites desta conta:** é um projeto, uma pessoa e um método. O portão roda por último, então quase tudo já tinha sido pego; zero não prova que ele é inútil. A lista só tem erro que alguém achou.
 
 ## Instalar
 
@@ -60,7 +91,9 @@ Precisa do [Claude Code](https://code.claude.com/docs) e do Node 18 ou mais novo
 
 Em versões do Claude Code antes da 2.1.275, são dois comandos: `/plugin marketplace add ViniciusSJV/enki` e `/plugin install enki@enki`.
 
-Instalado assim, o comando leva o nome do plugin na frente: `/enki:enki start`. Os exemplos abaixo usam a forma curta, `/enki start`, da instalação à mão. Use só uma das duas instalações.
+**No app do Claude:** Plugins, Add, Add marketplace, e informe `ViniciusSJV/enki`. No chat comum, a trava e o revisor não rodam: para eles, use o Claude Code.
+
+Instalado como plugin, o comando leva o nome do plugin na frente: `/enki:enki start`. Os exemplos abaixo usam a forma curta, `/enki start`, da instalação à mão. Use só uma das duas instalações.
 
 **À mão:**
 
@@ -70,7 +103,7 @@ mkdir -p ~/.claude/skills
 cp -r enki/skills/enki ~/.claude/skills/
 ```
 
-No Windows, rode no Git Bash. Para usar num projeto só, copie para `.claude/skills/` dentro dele. Depois, abra uma sessão nova.
+No Windows, rode no Git Bash. Para usar num projeto só, copie para `.claude/skills/` dentro dele. Depois, abra uma sessão nova. A trava e o revisor só vêm prontos com o plugin; à mão, o [start.md](skills/enki/references/start.md) mostra como ligar.
 
 ## Usar
 
@@ -80,7 +113,7 @@ No Windows, rode no Git Bash. Para usar num projeto só, copie para `.claude/ski
 /enki start
 ```
 
-O agente pergunta o objetivo, mapeia o código, classifica o que fica, muda, falta ou sai, e escreve a base. No fim, propõe instalar as travas e espera o seu sim.
+O agente pergunta o objetivo, mapeia o código, classifica o que fica, muda, falta ou sai, e escreve a base. No fim, propõe copiar os scripts e criar o `enki.json`, o arquivo que liga a trava, e espera o seu sim.
 
 ### 2. Documente um passo
 
@@ -96,7 +129,7 @@ Ele mede o problema e traz as decisões, uma por vez. Você decide, ele escreve 
 /enki implement 01 P1
 ```
 
-Ele prevê, muda, testa, passa no portão, chama o revisor e entrega um relatório. Você recebe uma lista curta do que conferir. Se estiver certo, responda:
+Ele prevê, muda e testa. Se uma regra mudou, compara a resposta inteira antes e depois. Aí um revisor tenta quebrar a mudança, o portão roda uma vez e você recebe um relatório. Ele vem com uma lista curta do que conferir. Se estiver certo, responda:
 
 ```
 validado
@@ -135,15 +168,16 @@ docs/plan/spec-NN-name.md     o contrato de cada passo
 docs/plan/inbox.md            decisões ainda não transcritas
 docs/plan/handoff.md          onde a conversa parou
 docs/reports/step-NN/         a evidência de cada parada
-tools/enki/                   os scripts, se você aceitar as travas
+enki.json                     liga a trava e diz ao portão como medir
+tools/enki/                   os scripts, depois do seu sim
 ```
 
 Se o projeto já usa outros caminhos, o Enki segue os dele.
 
 ## Leve ou completo
 
-- **Leve:** dá para desfazer com um revert e não muda o que o sistema responde. Uma parada.
-- **Completo:** muda resposta, dado gravado, contrato, segurança ou dinheiro. Previsão, portão, revisor e linha de base.
+- **Leve:** dá para desfazer com um revert e não muda o que o sistema responde. Uma parada; o revisor é recomendado.
+- **Completo:** muda resposta, dado gravado, contrato, segurança ou dinheiro. Previsão, revisor, portão e linha de base.
 
 O agente propõe o tamanho; você decide. Para uma correção pequena e isolada, não use o Enki.
 
@@ -151,21 +185,24 @@ O agente propõe o tamanho; você decide. Para uma correção pequena e isolada,
 
 | Script | O que faz | Saída |
 |---|---|---|
-| `gate.js` | compara duas medições, cobra a previsão e não grava a linha de base se reprovar | 0 aprovado, 1 reprovado, 2 não mediu |
+| `gate-run.js` | o portão inteiro num comando, pelo que o `enki.json` diz; reaproveita a medida se código, régua e dados são os mesmos | 0 aprovado, 1 reprovado, 2 não mediu, 3 só mediu (ainda sem linha de base) |
+| `gate.js` | compara duas medições, cobra a previsão e não grava a linha de base se reprovar | 0 aprovado, ou só mediu (sem `--base`), 1 reprovado, 2 não mediu |
+| `sample.js` | sorteia lotes com semente para a pessoa validar e confere o lote preenchido | 0 completo, 1 incompleto, 2 não deu |
 | `ci-green.js` | confere o CI de um commit, job a job | 0 verde, 1 vermelho, 2 ainda não |
-| `git-guard.js` | recusa push forçado, `--no-verify` e coautoria | hook do Claude Code |
+| `guard.js` | pergunta antes de commit e push; recusa push forçado, `--no-verify`, coautoria, jogar fora de uma vez o trabalho sem commit (`reset --hard`, `restore .`, `checkout .`, `clean -f`, `stash drop`), apagar o projeto, gravar chave secreta, mandar credencial pela rede com pipe e baixar e executar direto | hook do Claude Code |
 
 ```bash
-node tools/enki/gate.js --base base.json --novo new.json --previsao forecast.json --grave errada --certas certa
-node tools/enki/ci-green.js --repo dono/nome --sha "$(git rev-parse HEAD)" --jobs ubuntu-latest,windows-latest --esperar 15
+node tools/enki/gate-run.js --forecast forecast.json
+node tools/enki/gate.js --base base.json --new new.json --forecast forecast.json --serious errada --right certa
+node tools/enki/ci-green.js --repo dono/nome --sha "$(git rev-parse HEAD)" --jobs ubuntu-latest,windows-latest --wait 15
 ```
 
 O medidor é do seu projeto: ele grava um JSON com a categoria de cada caso. O guia está em [gate.md](skills/enki/references/gate.md).
 
 ## Limites
 
-- As travas evitam esquecimento, não má-fé: um comando dentro de um script ou de `sh -c` passa. Para garantia, proteja a branch no GitHub.
-- O portão só vê o que a sua régua mede.
+- A trava só age em projeto com `enki.json`. Um comando dentro de um script ou de `sh -c` passa, e algumas formas raras também. `git merge`, `revert`, `cherry-pick`, `rebase` e `gh pr merge` rodam sem pergunta. Para garantia, proteja a branch no GitHub.
+- O portão só vê os casos da sua régua. Regra errada em caso que ninguém pôs lá passa.
 - O Enki não garante código certo. Ele deixa claro o que foi conferido, por quem, e o que ficou de fora.
 - A skill está em português; os nomes de arquivos e comandos, em inglês.
 
@@ -173,6 +210,9 @@ O medidor é do seu projeto: ele grava um JSON com a categoria de cada caso. O g
 
 ```bash
 node tests/scripts.test.js
+node tests/gate-run.test.js
+node tests/guard.test.js
+node tests/sample.test.js
 ```
 
 ## Licença
