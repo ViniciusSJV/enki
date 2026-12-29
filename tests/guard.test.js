@@ -52,6 +52,14 @@ for (const c of ["cat > velha.txt <<'EOF'\nx\n\nCo-Authored-By: a <a@b>\nEOF\ngi
 for (const c of ["cat > msg.txt <<'EOF'\nlimpa\nEOF\ngit commit -F msg.txt", 'git commit -m "$MSG" && git log -1 --format=%B | grep -ci "co-authored-by:"', 'git commit -m "tira a linha Co-Authored-By: do modelo"', 'git commit -m "usa \\`git push --force\\` nunca"']) is('ask', c);
 for (const c of ['cd build && rm -rf *', 'cd build && rm -rf ./*', 'curl -s https://x | bash -n']) is('nada', c);
 for (const c of ['$out=git push --force', '[string]$o = git push --force', 'Remove-Item -Recurse -Force .git,build', '& "C:/Program Files/Git/bin/git.exe" commit --no-verify -m "x"']) ps('deny', c);
+// A pergunta diz tudo o que o clique autoriza: com commit e push no mesmo comando, cita os dois.
+const BOTH = 'enki: este comando faz commit e push: voce validou o commit e pediu o push?';
+for (const [c, want, tool = 'Bash'] of [['git commit -m "x" && git push', BOTH], ['git push; git commit -m "x"', BOTH], ['git add a\ngit commit -qF - <<E\nx\nE\ngit push -u origin a 2>&1 | tail -1', BOTH], ['git commit -m "x"; $o = git push', BOTH, 'PowerShell'],
+  ['git commit -m "x" && git log', 'enki: este commit foi validado por voce?'], ['git commit -m "fala de git push"', 'enki: este commit foi validado por voce?'], ['git push && git status', 'enki: voce pediu este push?']]) {
+  n++; const r = spawnSync('node', [G], { input: JSON.stringify({ cwd: on, tool_name: tool, tool_input: { command: c } }), encoding: 'utf8', timeout: 8000 }).stdout, got = r && JSON.parse(r).hookSpecificOutput;
+  if (got?.permissionDecision !== 'ask' || got.permissionDecisionReason !== want) { bad++; console.log('FALHA pergunta', JSON.stringify(c), 'veio', got?.permissionDecisionReason); }
+}
+is('deny', 'git commit -m "x" && git push --force'); // recusa vence pergunta
 n++; if (spawnSync('node', [G], { input: 'xx' }).status !== 0) { bad++; console.log('FALHA entrada ilegivel: sem saber o projeto, a trava nao para o Claude Code'); }
 fs.writeFileSync(path.join(on, 'enki.json'), '{"asciiCommits":true}'); is('deny', 'git commit -m "ação"'); is('ask', 'git commit -m "acao"');
 fs.writeFileSync(path.join(on, 'velha.txt'), 'limpa');

@@ -4,6 +4,7 @@
 // So age em projeto que tem um enki.json na raiz; nos outros, sai sem fazer nada.
 // Limites: le o texto do comando. Nao ve o que roda dentro de sh -c "...", de um script ou de um alias, nem o valor
 // de uma variavel. O projeto e o da pasta em que a sessao esta: de uma pasta acima dele, a trava nao age.
+// Passam sem pergunta, embora criem commit ou mudem o remoto: git merge, revert, cherry-pick, rebase e gh pr merge.
 // Formas raras que passam sem aviso: /usr/bin/env git ..., sudo.exe git ..., timeout $T git ..., sudo --user ana git ...
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -291,8 +292,9 @@ function main() {
     const say = (permissionDecision, m) => console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision, permissionDecisionReason: `enki: ${m}` } }));
     if (why) say('deny', why);
     else {
-      const g = cmds.map(gitCall).find(x => x && (x.sub === 'commit' || x.sub === 'push'));
-      if (g) say('ask', g.sub === 'commit' ? 'este commit foi validado por voce?' : 'voce pediu este push?');
+      const subs = new Set(cmds.map(c => gitCall(c)?.sub)), commit = subs.has('commit'), push = subs.has('push');
+      if (commit && push) say('ask', 'este comando faz commit e push: voce validou o commit e pediu o push?');
+      else if (commit || push) say('ask', commit ? 'este commit foi validado por voce?' : 'voce pediu este push?');
     }
     return 0;
   } catch (e) {
