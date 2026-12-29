@@ -1,81 +1,85 @@
 #!/usr/bin/env node
-// Compara duas medições {id: categoria}, cobra a previsão e só grava a linha de base se aprovar.
-// Saída: 0 aprovado, 1 reprovado, 2 não conseguiu medir.
+// Compara duas medicoes {id: categoria}, cobra a previsao e so grava a linha de base se aprovar.
+// Saida: 0 aprovado, 1 reprovado, 2 nao conseguiu medir.
 'use strict';
 const fs = require('fs'), crypto = require('crypto');
-
-const KNOWN = ['hash', 'base', 'novo', 'previsao', 'grave', 'certas', 'gravar-base', 'aprovado-por', 'erro-conhecido'];
 const ABSENT = 'ausente';
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+const list = s => (Array.isArray(s) ? s : (s || '').split(',')).map(x => x.trim()).filter(Boolean);
 
-function args(argv) {
+function parse(argv, known) {
   const o = {};
-  for (let i = 0; i < argv.length; i += 2) {
+  for (let i = 0; i < argv.length; i++) {
     const k = argv[i].replace(/^--/, '');
-    if (!argv[i].startsWith('--') || !KNOWN.includes(k)) throw new Error(`opção desconhecida: ${argv[i]}`);
+    if (!argv[i].startsWith('--') || !(k in known)) throw new Error(`opcao desconhecida: ${argv[i]}`);
+    if (known[k] === 0) { o[k] = true; continue; }
     if (argv[i + 1] === undefined || argv[i + 1].startsWith('--')) throw new Error(`falta o valor de --${k}`);
-    o[k] = argv[i + 1];
+    o[k] = argv[++i];
   }
   return o;
 }
-const list = s => (s ? s.split(',').map(x => x.trim()).filter(Boolean) : []);
-const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-
 /** Aceita {id: categoria} ou a linha de base gravada, {meta, itens}. */
 function read(file) {
-  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const wrapped = raw && raw.meta && raw.itens;
-  const items = wrapped ? raw.itens : raw;
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+  const wrapped = raw && raw.meta && raw.itens, items = wrapped ? raw.itens : raw;
   if (!items || typeof items !== 'object' || Array.isArray(items)) throw new Error(`${file}: esperava {id: categoria}`);
-  for (const [id, c] of Object.entries(items)) if (typeof c !== 'string') throw new Error(`${file}: a categoria de ${id} não é texto`);
-  return { items: new Map(Object.entries(items)), accepted: wrapped ? raw.meta.erros_conhecidos || [] : [] };
+  for (const [id, c] of Object.entries(items)) if (typeof c !== 'string') throw new Error(`${file}: a categoria de ${id} nao e texto`);
+  return { items: new Map(Object.entries(items)), accepted: wrapped ? raw.meta.erros_conhecidos || [] : [], meta: wrapped ? raw.meta : null };
 }
-
-function main() {
-  const o = args(process.argv.slice(2));
-  if (o.hash) { console.log(`${sha(o.hash)}  ${o.hash}`); return 0; }
-  if (!o.novo || !o.grave) throw new Error('uso: --novo <json> --grave <categorias> [--base <json>] [--previsao <json>] [--certas <categorias>] [--gravar-base <json> --aprovado-por <quem, data>]');
-
-  const now = read(o.novo).items;
-  if (!now.size) throw new Error('a medição nova está vazia');
-  const old = o.base ? read(o.base) : { items: null, accepted: [] };
-  if (o.previsao && !o.base) throw new Error('previsão sem --base: não há contra o que comparar');
-  const forecast = o.previsao ? read(o.previsao).items : new Map();
-  const grave = new Set(list(o.grave)), right = new Set(list(o.certas));
-  const accepted = new Set([...old.accepted, ...list(o['erro-conhecido'])]);
-  const fail = [], moved = [];
-
+function compare({ now, base, forecast, serious, right, known }) {
+  if (!now.size) throw new Error('a medicao nova esta vazia');
+  if (forecast && !base) throw new Error('previsao sem linha de base: nao ha contra o que comparar');
+  const want = forecast || new Map(), bad = new Set(list(serious)), good = new Set(list(right));
+  if (!bad.size) throw new Error('diga quais categorias sao erro grave');
+  const accepted = new Set([...(base ? base.accepted : []), ...list(known)]), fail = [], moved = [], warn = [], count = {};
   for (const [id, c] of now) {
-    if (!grave.has(c)) continue;
-    if (accepted.has(id)) console.log(`AVISO  ${id}: erro grave conhecido (${c})`);
-    else fail.push(`${id}: erro grave (${c}); parada obrigatória, mesmo se previsto`);
+    count[c] = (count[c] || 0) + 1;
+    if (!bad.has(c)) continue;
+    if (accepted.has(id)) warn.push(`${id}: erro grave conhecido (${c})`);
+    else fail.push(`${id}: erro grave (${c}); parada obrigatoria, mesmo se previsto`);
   }
-  if (old.items) {
-    for (const id of new Set([...old.items.keys(), ...now.keys()])) {
-      const a = old.items.get(id) ?? ABSENT, b = now.get(id) ?? ABSENT;
+  if (base) {
+    for (const id of new Set([...base.items.keys(), ...now.keys()])) {
+      const a = base.items.get(id) ?? ABSENT, b = now.get(id) ?? ABSENT;
       if (a === b) continue;
-      moved.push(id);
-      const want = forecast.get(id);
-      console.log(`MUDOU  ${id}: ${a} -> ${b}${want === b ? ' (previsto)' : ''}`);
-      if (want !== b) fail.push(`${id}: ${a} -> ${b}, fora da previsão${want ? ` (previsto: ${want})` : ''}${right.has(a) ? '; perdeu uma certa' : ''}`);
+      const p = want.get(id), ok = p === b;
+      moved.push({ id, from: a, to: b, ok });
+      if (!ok) fail.push(`${id}: ${a} -> ${b}, fora da previsao${p ? ` (previsto: ${p})` : ''}${good.has(a) ? '; perdeu uma certa' : ''}`);
     }
-    for (const [id, want] of forecast) if (!moved.includes(id)) fail.push(`${id}: previsto para ${want} e não mudou`);
+    for (const [id, p] of want) if (!moved.some(m => m.id === id)) fail.push(`${id}: previsto para ${p} e nao mudou`);
   }
-
-  const count = {};
-  for (const c of now.values()) count[c] = (count[c] || 0) + 1;
-  console.log(`Casos: ${now.size}  ${JSON.stringify(count)}`);
-  if (o.previsao) console.log(`Previsão: sha256 ${sha(o.previsao)}`);
-  for (const f of fail) console.log(`REPROVA  ${f}`);
-  console.log(fail.length ? 'REPROVADO' : o.base ? 'APROVADO' : 'SÓ MEDIÇÃO (sem --base)');
-
-  if (o['gravar-base']) {
-    if (fail.length) { console.log('A linha de base NÃO foi gravada: o portão reprovou.'); return 1; }
-    if (!o['aprovado-por']) throw new Error('--gravar-base pede --aprovado-por "<quem>, <data>"; a linha de base não foi gravada');
-    const known = [...accepted].filter(id => grave.has(now.get(id)));
-    const itens = Object.fromEntries([...now].sort(([a], [b]) => (a < b ? -1 : 1)));
-    fs.writeFileSync(o['gravar-base'], JSON.stringify({ meta: { aprovado_por: o['aprovado-por'], erros_conhecidos: known }, itens }, null, 1) + '\n');
-    console.log(`Linha de base gravada: sha256 ${sha(o['gravar-base'])}`);
-  }
-  return fail.length ? 1 : 0;
+  return { fail, moved, warn, count, total: now.size, accepted: [...accepted].filter(id => bad.has(now.get(id))) };
 }
-try { process.exitCode = main(); } catch (e) { console.error(`NÃO MEDIU  ${e.message}`); process.exitCode = 2; }
+function print(r, hasBase) {
+  for (const w of r.warn) console.log(`AVISO  ${w}`);
+  for (const m of r.moved) console.log(`MUDOU  ${m.id}: ${m.from} -> ${m.to}${m.ok ? ' (previsto)' : ''}`);
+  console.log(`Casos: ${r.total}  ${JSON.stringify(r.count)}`);
+  for (const f of r.fail) console.log(`REPROVA  ${f}`);
+  console.log(r.fail.length ? 'REPROVADO' : hasBase ? 'APROVADO' : 'SO MEDICAO (sem linha de base)');
+}
+/** Nunca grava se reprovou, nem sem o nome de quem aprovou. */
+function record(file, now, r, by, extra = {}) {
+  if (r.fail.length) { console.log('A linha de base NAO foi gravada: o portao reprovou.'); return false; }
+  if (!by) throw new Error('gravar a linha de base pede --approved-by "<quem>, <data>"');
+  const itens = Object.fromEntries([...now].sort(([a], [b]) => (a < b ? -1 : 1)));
+  fs.writeFileSync(file, JSON.stringify({ meta: { aprovado_por: by, erros_conhecidos: r.accepted, ...extra }, itens }, null, 1) + '\n');
+  console.log(`Linha de base gravada: sha256 ${sha(file)}`);
+  return true;
+}
+module.exports = { parse, read, compare, print, record, sha, list };
+
+if (require.main === module) {
+  try {
+    const o = parse(process.argv.slice(2), { hash: 1, base: 1, new: 1, forecast: 1, serious: 1, right: 1, record: 1, 'approved-by': 1, 'known-error': 1 });
+    if (o.hash) console.log(`${sha(o.hash)}  ${o.hash}`);
+    else {
+      if (!o.new || !o.serious) throw new Error('uso: --new <json> --serious <categorias> [--base <json>] [--forecast <json>] [--right <categorias>] [--record <json> --approved-by <quem, data>]');
+      const now = read(o.new).items;
+      const r = compare({ now, base: o.base && read(o.base), forecast: o.forecast && read(o.forecast).items, serious: o.serious, right: o.right, known: o['known-error'] });
+      print(r, !!o.base);
+      if (o.forecast) console.log(`Previsao: sha256 ${sha(o.forecast)}`);
+      if (o.record) record(o.record, now, r, o['approved-by']);
+      process.exitCode = r.fail.length ? 1 : 0;
+    }
+  } catch (e) { console.error(`NAO MEDIU  ${e.message}`); process.exitCode = 2; }
+}

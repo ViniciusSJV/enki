@@ -13,3 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node tests/scripts.test.js
+      - run: node tests/gate-run.test.js
+      - run: node tests/guard.test.js
+      - run: node tests/sample.test.js

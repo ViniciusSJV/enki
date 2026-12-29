@@ -3,14 +3,14 @@
 // Saída: 0 verde, 1 vermelho, 2 ainda não dá para dizer (sem run, rodando, à espera, erro de rede).
 // Repositório privado: defina GITHUB_TOKEN no ambiente.
 'use strict';
-const KNOWN = ['repo', 'sha', 'jobs', 'esperar', 'api'];
+const KNOWN = ['repo', 'sha', 'jobs', 'wait', 'api'];
 const BAD = new Set(['failure', 'cancelled', 'timed_out', 'startup_failure', 'stale']);
 
 function args(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, '');
-    if (!KNOWN.includes(k) || argv[i + 1] === undefined) throw new Error('uso: --repo dono/nome --sha <commit> [--jobs ubuntu-latest,windows-latest] [--esperar <minutos>]');
+    if (!KNOWN.includes(k) || argv[i + 1] === undefined) throw new Error('uso: --repo dono/nome --sha <commit> [--jobs ubuntu-latest,windows-latest] [--wait <minutos>]');
     o[k] = argv[i + 1];
   }
   if (!/^[\w.-]+\/[\w.-]+$/.test(o.repo || '')) throw new Error('--repo dono/nome');
@@ -62,7 +62,7 @@ async function check(o) {
 }
 (async () => {
   const o = args(process.argv.slice(2));
-  const end = Date.now() + Number(o.esperar || 0) * 60000;
+  const end = Date.now() + Number(o.wait || 0) * 60000;
   let r;
   for (;;) {
     r = await check(o);
